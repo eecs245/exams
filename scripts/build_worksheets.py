@@ -132,6 +132,42 @@ def build_chapter_page(chapter: dict, exam_titles: dict[str, str]) -> str:
     return "\n".join(parts)
 
 
+def build_practice_worksheet(manifest: Path) -> None:
+    source = manifest.parent
+    page_dir = WORKSHEETS_DIR / source.name
+    worksheet = miniyaml.load_file(manifest)
+    title = worksheet["title"]
+    contents = []
+    problems = []
+    copied = set()
+    display_number = 0
+    for section in worksheet["sections"]:
+        name = section["name"]
+        problems.append(f"## {name}")
+        links = []
+        for number in section["problems"]:
+            question = compose.read_question(f"{source.name}/{compose.question_filename(number)}")
+            display_number += 1
+            heading, anchor = compose.render_heading(
+                question, f"Problem {display_number}", title, display_number=display_number
+            )
+            links.append(f"[{display_number}](#{anchor})")
+            rendered = compose.emit_question(
+                question, page_dir, heading, copied_to=copied, namespace_images=False
+            )
+            problems.extend([rendered, "---"])
+        contents.append(f"- [{name}](#{compose.heading_anchor(name)}) · " + ", ".join(links))
+
+    compose.prune_images(page_dir, copied)
+    parts = [
+        f"---\nlayout: exam\nmathjax: true\ntitle: {title}\nnav_exclude: true\n---",
+        "{% raw %}", EXAM_NAV_HTML, f"# {title}",
+        (source / "intro.md").read_text().strip(), "\n".join(contents), "---",
+        *problems, (source / "credit.md").read_text().strip(), EXAM_NAV_HTML, "{% endraw %}",
+    ]
+    compose.write_if_changed(page_dir / "index.md", "\n\n".join(parts) + "\n")
+
+
 def main() -> int:
     chapters = load_topics()
     if not chapters:
@@ -142,6 +178,8 @@ def main() -> int:
         compose.write_if_changed(out, build_chapter_page(chapter, exam_titles))
         print(f"chapter-{chapter['chapter']}: {len(chapter['problems'])} problems")
     print(f"Wrote {len(chapters)} worksheets to {WORKSHEETS_DIR.relative_to(REPO_ROOT)}/")
+    for manifest in sorted(compose.QUESTIONS_DIR.glob("*/worksheet.yml")):
+        build_practice_worksheet(manifest)
     return 0
 
 

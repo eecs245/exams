@@ -6,6 +6,9 @@
   const prefix = "eecs245:review:";
   const idPattern = /^([\p{L}\p{N}_-]+)\/(q[0-9]+)$/u;
   const homepage = document.getElementById("flagged-problems");
+  const sourcePages = new Map(Array.from(
+    document.querySelectorAll("a[data-review-source]"), link => [link.dataset.reviewSource, link.href]
+  ));
   const clearButton = homepage?.querySelector(".problem-review-clear");
   const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
   const controls = [...document.querySelectorAll("h2[data-review-id]")].map(addControl);
@@ -88,8 +91,9 @@
       if (typeof entry?.label !== "string" || !Number.isFinite(entry.time)) continue;
 
       const [, exam, question] = problem;
-      const path = encodeURIComponent(exam) + "/#review-" + encodeURIComponent(exam + "-" + question);
-      flags.push({ label: entry.label, time: entry.time, path });
+      const page = sourcePages.get(exam) || homepage.dataset.examsUrl + encodeURIComponent(exam) + "/";
+      const href = page + "#review-" + encodeURIComponent(exam + "-" + question);
+      flags.push({ label: entry.label, time: entry.time, href });
     }
     return flags.sort((a, b) => b.time - a.time);
   }
@@ -104,7 +108,7 @@
       for (const flag of getFlags()) {
         const item = document.createElement("li");
         const link = document.createElement("a");
-        link.href = homepage.dataset.examsUrl + flag.path;
+        link.href = flag.href;
         link.textContent = flag.label;
         item.append(link);
         list.append(item);

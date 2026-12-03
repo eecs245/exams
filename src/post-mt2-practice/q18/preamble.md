@@ -1,0 +1,1 @@
+**Note**: None of these questions are of the form "find the singular value decomposition of a matrix"; you can find many problems like those in [Chapter 10.1](https://notes.eecs245.org/singular-value-decomposition/computing-svd/) and in [Homework 11](https://eecs245.org/wn26/resources/homeworks/hw11/). Make sure to practice those too.

@@ -411,7 +411,8 @@ def load_registry() -> list[dict]:
             )
 
     unregistered = sorted(
-        path.name for path in QUESTIONS_DIR.iterdir() if path.is_dir() and path.name not in seen
+        path.name for path in QUESTIONS_DIR.iterdir()
+        if path.is_dir() and path.name not in seen and not (path / "worksheet.yml").is_file()
     )
     if unregistered:
         raise SystemExit(
@@ -507,7 +508,9 @@ def average_score_controls(average: Decimal, points: str, score_id: str, label: 
     return button + score
 
 
-def render_heading(question: Question, label: str, source_title: str) -> tuple[str, str]:
+def render_heading(
+    question: Question, label: str, source_title: str, *, display_number: int | None = None
+) -> tuple[str, str]:
     """(html, anchor) for a question heading.
 
     `label` is the page's name for the question ("Problem 4" on its exam page,
@@ -528,7 +531,7 @@ def render_heading(question: Question, label: str, source_title: str) -> tuple[s
     # markdown="span": Kramdown still renders the heading's inner text as inline
     # Markdown (pandoc's "\..." escapes, "\\(" math delimiters), exactly as it
     # did when the heading was "## ...", while the id attribute is ours.
-    review_label = f"{source_title} · Problem {question.number}"
+    review_label = f"{source_title} · Problem {display_number if display_number is not None else question.number}"
     if question.title:
         review_label += f": {question.title}"
     return (

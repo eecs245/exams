@@ -34,7 +34,8 @@ kramdown start a table instead of continuing the paragraph.
 | --- | --- | --- | --- |
 {% for term in terms -%}
 | {{ term.name }} |{% for exam in term.items %} [{{ exam.label | default: exam.exam }}](exams/{{ exam.id }}/){% if exam.practice_notice %}<br><small class="practice-notice-inline">{{ exam.practice_notice | markdownify | remove: '<p>' | remove: '</p>' | strip_newlines }}</small>{% endif %} |{% endfor %}
-{% endfor %}
+{% endfor -%}
+| Other | | | [Post-Midterm 2 Practice Problems](worksheets/post-mt2-practice/){: data-review-source="post-mt2-practice" } |
 
 ## Problems by Topic
 
