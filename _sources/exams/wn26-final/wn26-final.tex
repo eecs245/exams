@@ -1301,15 +1301,75 @@ Write $S^2 \vec x$ as a linear combination of $\vec v_1$, $\vec v_2$, and $\vec 
 \noindent $S^2 \vec x = \minibox{2cm}{$75$}[1cm] \: \vec v_1 + \minibox{2cm}{$-16$}[1cm] \: \vec v_2 + \minibox{2cm}{$1$}[1cm] \: \vec v_3$
 
 \begin{solution}
-Applying $S^2$ multiplies each eigenvector by the square of its eigenvalue, so
-\[
+\textbf{Approach 1 -- Using the definition of an eigenvector.}
+
+Let's start by multiplying $\vec x$ by $S$ just once.
+
+\begin{align*}
+S\vec x
+&= S(3\vec v_1-4\vec v_2+\vec v_3) \\
+&= 3(S\vec v_1)-4(S\vec v_2)+S\vec v_3 \\
+&= 3(5\vec v_1)-4(2\vec v_2)+(-\vec v_3) \\
+&= 15\vec v_1-8\vec v_2-\vec v_3
+\end{align*}
+
+In the third step, we used the fact that $S\vec v_i=\lambda_i\vec v_i$, by definition of an eigenvector.
+
+What happens if we multiply both sides by $S$ \textbf{again}? Each eigenvector gets multiplied by its corresponding eigenvalue again!
+
+\begin{align*}
 S^2\vec x
-=
-3(5^2)\vec v_1 - 4(2^2)\vec v_2 + ((-1)^2)\vec v_3
-=
-\boxed{75\vec v_1 - 16\vec v_2 + \vec v_3}
+&= 15(S\vec v_1)-8(S\vec v_2)-S\vec v_3 \\
+&= 15(5\vec v_1)-8(2\vec v_2)-(-\vec v_3) \\
+&= \boxed{75\vec v_1-16\vec v_2+\vec v_3}
+\end{align*}
+
+Notice that we haven't yet used the fact that $S$ is symmetric, or that the $\vec v_i$'s are unit vectors!
+
+\textbf{Approach 2 -- Using the Spectral Theorem.}
+
+Since $S$ is symmetric, its eigenvectors corresponding to \textbf{different eigenvalues} are orthogonal. Since we're also told that they're unit vectors, we can write $S=Q\Lambda Q^T$, where
+
+\[
+Q=\begin{bmatrix}
+| & | & | \\
+\vec v_1 & \vec v_2 & \vec v_3 \\
+| & | & |
+\end{bmatrix},
+\qquad
+\Lambda=\begin{bmatrix}
+5 & 0 & 0 \\
+0 & 2 & 0 \\
+0 & 0 & -1
+\end{bmatrix}.
 \]
-This result doesn't rely on the fact that $\vec v_1$, $\vec v_2$, and $\vec v_3$ are unit vectors or orthogonal; we'll use these assumptions in the next part.
+
+Now, here's the key observation. We're told that $\vec x$ is a linear combination of the eigenvectors of $S$. But the eigenvectors of $S$ are precisely the columns of $Q$! So,
+
+\[
+\vec x=3\vec v_1-4\vec v_2+\vec v_3
+=Q\begin{bmatrix}3\\-4\\1\end{bmatrix}.
+\]
+
+Putting everything together,
+
+\begin{align*}
+S^2\vec x
+&=(Q\Lambda Q^T)^2Q\begin{bmatrix}3\\-4\\1\end{bmatrix} \\
+&=Q\Lambda\underbrace{Q^TQ}_{I}\Lambda\underbrace{Q^TQ}_{I}
+\begin{bmatrix}3\\-4\\1\end{bmatrix} \\
+&=Q\Lambda^2\begin{bmatrix}3\\-4\\1\end{bmatrix} \\
+&=Q\begin{bmatrix}
+25 & 0 & 0 \\
+0 & 4 & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}3\\-4\\1\end{bmatrix} \\
+&=Q\begin{bmatrix}75\\-16\\1\end{bmatrix} \\
+&=\boxed{75\vec v_1-16\vec v_2+\vec v_3}
+\end{align*}
+
+In the last step, we again used the fact that a matrix-vector product is a linear combination of the columns of the matrix.
 \end{solution}
 \end{subprob}
 
@@ -1319,49 +1379,68 @@ What is the value of $\lVert S\vec x \rVert^2$?
 \bubble{$24$} \bubble{$26$} \bubble{$218$} \correctbubble{$290$} \bubble{$5882$} \bubble{Not enough information}
 
 \begin{solution}
-Applying $S$ once gives
+\textbf{Approach 1 -- Using the definition of length.}
+
+Conveniently, we already found $S\vec x$ as an intermediate step in part (a)! So,
+
+\begin{align*}
+\lVert S\vec x\rVert^2
+&=\lVert15\vec v_1-8\vec v_2-\vec v_3\rVert^2 \\
+&=(15\vec v_1-8\vec v_2-\vec v_3)\cdot(15\vec v_1-8\vec v_2-\vec v_3)
+\end{align*}
+
+If we were to expand this dot product, we'd end up with nine terms. Luckily, \textbf{six of them are 0}! Why?
+
+\begin{itemize}
+\item Since $S$ is symmetric and its three eigenvalues are distinct, its three eigenvectors are orthogonal to one another, by the Spectral Theorem. So, $\vec v_i\cdot\vec v_j=0$ whenever $i\neq j$.
+\item Since each eigenvector is a unit vector, $\vec v_i\cdot\vec v_i=1$.
+\end{itemize}
+
+So, for instance,
+
 \[
-S\vec x = 15\vec v_1 - 8\vec v_2 - \vec v_3
+(15\vec v_1)\cdot(-8\vec v_2)
+=-120\underbrace{(\vec v_1\cdot\vec v_2)}_{0}=0.
 \]
-Since $S$ is symmetric, eigenvectors corresponding to distinct eigenvalues are orthogonal. The vectors $\vec v_1$, $\vec v_2$, and $\vec v_3$ are also unit vectors, so
+
+The only terms that survive are the ones in which we dot an eigenvector with itself!
 
 \begin{align*}
-\lVert S\vec x \rVert^2 &= \lVert 15\vec v_1 - 8\vec v_2 - \vec v_3 \rVert^2 \\
-&= (15 \vec v_1 - 8\vec v_2 - \vec v_3) \cdot (15\vec v_1 - 8\vec v_2 - \vec v_3) \\
-&= 15^2 \underbrace{(\vec v_1 \cdot \vec v_1)}_{1} - 8 \cdot 15 \underbrace{(\vec v_1 \cdot \vec v_2)}_{0} - 15 (\vec v_1 \cdot \vec v_3) \\
-& \quad - 8 \cdot 15 (\vec v_2 \cdot \vec v_1) + 8^2 (\vec v_2 \cdot \vec v_2) + 8 (\vec v_2 \cdot \vec v_3) \\
-& \quad - (\vec v_3 \cdot \vec v_1) - 8 (\vec v_3 \cdot \vec v_2) + (-1)^2(\vec v_3 \cdot \vec v_3) \\
-&= 15^2 + 8^2 + 1^2 \\
-&= 290
+\lVert S\vec x\rVert^2
+&=15^2\underbrace{(\vec v_1\cdot\vec v_1)}_{1}
++(-8)^2\underbrace{(\vec v_2\cdot\vec v_2)}_{1}
++(-1)^2\underbrace{(\vec v_3\cdot\vec v_3)}_{1} \\
+&=225+64+1 \\
+&=\boxed{290}
 \end{align*}
 
-Yet another way to look at this is to see that $S = Q \Lambda Q^T$, where the columns of $Q$ are the vectors $\vec v_i$ and the diagonal entries of $\Lambda$ are $5$, $2$, and $-1$. So,
+Notice that the question \textbf{never explicitly told us that the eigenvectors were orthogonal}. We had to deduce that using the fact that $S$ is symmetric!
+
+\textbf{Approach 2 -- Using the result from part (a).}
+
+Alternatively, notice that
 
 \begin{align*}
-\lVert S\vec x \rVert^2 
-  &= \vec x^T S^T S \vec x \\
-  &= \vec x^T S^2 \vec x \\
-  &= \vec x^T (Q \Lambda Q^T)^2 \vec x \\
-  &= \vec x^T Q \Lambda^2 Q^T \vec x \\
-  &= \vec x^T Q 
-    \begin{bmatrix}
-      25 & 0 & 0 \\
-      0 & 4 & 0 \\
-      0 & 0 & 1
-    \end{bmatrix}
-    Q^T \vec x \\
-  &= \begin{bmatrix} 3 & -4 & 1 \end{bmatrix}
-  \begin{bmatrix}
-    25 & 0 & 0 \\
-    0 & 4 & 0 \\
-    0 & 0 & 1
-  \end{bmatrix}
-  \begin{bmatrix} 3 \\ -4 \\ 1 \end{bmatrix} \\
-  &= \boxed{290} 
+\lVert S\vec x\rVert^2
+&=(S\vec x)^T(S\vec x) \\
+&=\vec x^TS^TS\vec x \\
+&=\vec x^TS^2\vec x
 \end{align*}
 
-In this solution, we used the fact that $\vec x = 3 \vec v_1 - 4 \vec v_2 + \vec v_3 = Q \begin{bmatrix} 3 \\ -4 \\ 1 \end{bmatrix}$, and since $Q^T Q = I$ (if $Q$'s columns are the orthonormal $\vec v_i$'s), then $Q^T \vec x = Q^TQ \begin{bmatrix} 3 \\ -4 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ -4 \\ 1 \end{bmatrix}$.
+where the last equality follows from the fact that $S$ is symmetric.
 
+But we already know both $\vec x$ and $S^2\vec x$ from part (a)! So,
+
+\begin{align*}
+\lVert S\vec x\rVert^2
+&=\left(Q\begin{bmatrix}3\\-4\\1\end{bmatrix}\right)^T
+Q\begin{bmatrix}75\\-16\\1\end{bmatrix} \\
+&=\begin{bmatrix}3 & -4 & 1\end{bmatrix}
+\underbrace{Q^TQ}_{I}
+\begin{bmatrix}75\\-16\\1\end{bmatrix} \\
+&=3(75)+(-4)(-16)+1(1) \\
+&=\boxed{290}
+\end{align*}
 \end{solution}
 
 \end{subprob}

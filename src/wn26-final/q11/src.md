@@ -18,19 +18,91 @@ $$
 
 <details markdown="1"><summary>Solution</summary>
 
-Applying <span class="math-inline">\\(S^2\\)</span> multiplies each eigenvector by the square of its eigenvalue, so
+**Approach 1 -- Using the definition of an eigenvector.**
+
+Let's start by multiplying <span class="math-inline">\\(\vec x\\)</span> by <span class="math-inline">\\(S\\)</span> just once.
 
 <div class="math-display">
 $$
-S^2\vec x
-=
-3(5^2)\vec v_1 - 4(2^2)\vec v_2 + ((-1)^2)\vec v_3
-=
-\boxed{75\vec v_1 - 16\vec v_2 + \vec v_3}
+\begin{align*}
+S\vec x
+&= S(3\vec v_1-4\vec v_2+\vec v_3) \\\\
+&= 3(S\vec v_1)-4(S\vec v_2)+S\vec v_3 \\\\
+&= 3(5\vec v_1)-4(2\vec v_2)+(-\vec v_3) \\\\
+&= 15\vec v_1-8\vec v_2-\vec v_3
+\end{align*}
 $$
 </div>
 
- This result doesn't rely on the fact that <span class="math-inline">\\(\vec v&#95;1\\)</span>, <span class="math-inline">\\(\vec v&#95;2\\)</span>, and <span class="math-inline">\\(\vec v&#95;3\\)</span> are unit vectors or orthogonal; we'll use these assumptions in the next part.
+In the third step, we used the fact that <span class="math-inline">\\(S\vec v&#95;i=\lambda&#95;i\vec v&#95;i\\)</span>, by definition of an eigenvector.
+
+What happens if we multiply both sides by <span class="math-inline">\\(S\\)</span> **again**? Each eigenvector gets multiplied by its corresponding eigenvalue again!
+
+<div class="math-display">
+$$
+\begin{align*}
+S^2\vec x
+&= 15(S\vec v_1)-8(S\vec v_2)-S\vec v_3 \\\\
+&= 15(5\vec v_1)-8(2\vec v_2)-(-\vec v_3) \\\\
+&= \boxed{75\vec v_1-16\vec v_2+\vec v_3}
+\end{align*}
+$$
+</div>
+
+Notice that we haven't yet used the fact that <span class="math-inline">\\(S\\)</span> is symmetric, or that the <span class="math-inline">\\(\vec v&#95;i\\)</span>'s are unit vectors!
+
+**Approach 2 -- Using the Spectral Theorem.**
+
+Since <span class="math-inline">\\(S\\)</span> is symmetric, its eigenvectors corresponding to **different eigenvalues** are orthogonal. Since we're also told that they're unit vectors, we can write <span class="math-inline">\\(S=Q\Lambda Q^T\\)</span>, where
+
+<div class="math-display">
+$$
+Q=\begin{bmatrix}
+| & | & | \\\\
+\vec v_1 & \vec v_2 & \vec v_3 \\\\
+| & | & |
+\end{bmatrix},
+\qquad
+\Lambda=\begin{bmatrix}
+5 & 0 & 0 \\\\
+0 & 2 & 0 \\\\
+0 & 0 & -1
+\end{bmatrix}.
+$$
+</div>
+
+Now, here's the key observation. We're told that <span class="math-inline">\\(\vec x\\)</span> is a linear combination of the eigenvectors of <span class="math-inline">\\(S\\)</span>. But the eigenvectors of <span class="math-inline">\\(S\\)</span> are precisely the columns of <span class="math-inline">\\(Q\\)</span>! So,
+
+<div class="math-display">
+$$
+\vec x=3\vec v_1-4\vec v_2+\vec v_3
+=Q\begin{bmatrix}3\\\\-4\\\\1\end{bmatrix}.
+$$
+</div>
+
+Putting everything together,
+
+<div class="math-display">
+$$
+\begin{align*}
+S^2\vec x
+&=(Q\Lambda Q^T)^2Q\begin{bmatrix}3\\\\-4\\\\1\end{bmatrix} \\\\
+&=Q\Lambda\underbrace{Q^TQ}_{I}\Lambda\underbrace{Q^TQ}_{I}
+\begin{bmatrix}3\\\\-4\\\\1\end{bmatrix} \\\\
+&=Q\Lambda^2\begin{bmatrix}3\\\\-4\\\\1\end{bmatrix} \\\\
+&=Q\begin{bmatrix}
+25 & 0 & 0 \\\\
+0 & 4 & 0 \\\\
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}3\\\\-4\\\\1\end{bmatrix} \\\\
+&=Q\begin{bmatrix}75\\\\-16\\\\1\end{bmatrix} \\\\
+&=\boxed{75\vec v_1-16\vec v_2+\vec v_3}
+\end{align*}
+$$
+</div>
+
+In the last step, we again used the fact that a matrix-vector product is a linear combination of the columns of the matrix.
 </details>
 
 </div>
@@ -47,60 +119,86 @@ $$
 
 <div class="mc-options" markdown="span"><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(24\\)</span></span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(26\\)</span></span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(218\\)</span></span><span class="mc-option"><span class="mc-bubble mc-correct" aria-hidden="true"></span> <span class="math-inline">\\(290\\)</span></span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(5882\\)</span></span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> Not enough information</span></div>
 
-Applying <span class="math-inline">\\(S\\)</span> once gives
+**Approach 1 -- Using the definition of length.**
 
-<div class="math-display">
-$$
-S\vec x = 15\vec v_1 - 8\vec v_2 - \vec v_3
-$$
-</div>
-
- Since <span class="math-inline">\\(S\\)</span> is symmetric, eigenvectors corresponding to distinct eigenvalues are orthogonal. The vectors <span class="math-inline">\\(\vec v&#95;1\\)</span>, <span class="math-inline">\\(\vec v&#95;2\\)</span>, and <span class="math-inline">\\(\vec v&#95;3\\)</span> are also unit vectors, so
+Conveniently, we already found <span class="math-inline">\\(S\vec x\\)</span> as an intermediate step in part (a)! So,
 
 <div class="math-display">
 $$
 \begin{align*}
-\lVert S\vec x \rVert^2 &= \lVert 15\vec v_1 - 8\vec v_2 - \vec v_3 \rVert^2 \\\\
-&= (15 \vec v_1 - 8\vec v_2 - \vec v_3) \cdot (15\vec v_1 - 8\vec v_2 - \vec v_3) \\\\
-&= 15^2 \underbrace{(\vec v_1 \cdot \vec v_1)}_{1} - 8 \cdot 15 \underbrace{(\vec v_1 \cdot \vec v_2)}_{0} - 15 (\vec v_1 \cdot \vec v_3) \\\\
-& \quad - 8 \cdot 15 (\vec v_2 \cdot \vec v_1) + 8^2 (\vec v_2 \cdot \vec v_2) + 8 (\vec v_2 \cdot \vec v_3) \\\\
-& \quad - (\vec v_3 \cdot \vec v_1) - 8 (\vec v_3 \cdot \vec v_2) + (-1)^2(\vec v_3 \cdot \vec v_3) \\\\
-&= 15^2 + 8^2 + 1^2 \\\\
-&= 290
+\lVert S\vec x\rVert^2
+&=\lVert15\vec v_1-8\vec v_2-\vec v_3\rVert^2 \\\\
+&=(15\vec v_1-8\vec v_2-\vec v_3)\cdot(15\vec v_1-8\vec v_2-\vec v_3)
 \end{align*}
 $$
 </div>
 
-Yet another way to look at this is to see that <span class="math-inline">\\(S = Q \Lambda Q^T\\)</span>, where the columns of <span class="math-inline">\\(Q\\)</span> are the vectors <span class="math-inline">\\(\vec v&#95;i\\)</span> and the diagonal entries of <span class="math-inline">\\(\Lambda\\)</span> are <span class="math-inline">\\(5\\)</span>, <span class="math-inline">\\(2\\)</span>, and <span class="math-inline">\\(-1\\)</span>. So,
+If we were to expand this dot product, we'd end up with nine terms. Luckily, **six of them are 0**! Why?
+
+-   Since <span class="math-inline">\\(S\\)</span> is symmetric and its three eigenvalues are distinct, its three eigenvectors are orthogonal to one another, by the Spectral Theorem. So, <span class="math-inline">\\(\vec v&#95;i\cdot\vec v&#95;j=0\\)</span> whenever <span class="math-inline">\\(i\neq j\\)</span>.
+
+-   Since each eigenvector is a unit vector, <span class="math-inline">\\(\vec v&#95;i\cdot\vec v&#95;i=1\\)</span>.
+
+So, for instance,
+
+<div class="math-display">
+$$
+(15\vec v_1)\cdot(-8\vec v_2)
+=-120\underbrace{(\vec v_1\cdot\vec v_2)}_{0}=0.
+$$
+</div>
+
+The only terms that survive are the ones in which we dot an eigenvector with itself!
 
 <div class="math-display">
 $$
 \begin{align*}
-\lVert S\vec x \rVert^2
-&= \vec x^T S^T S \vec x \\\\
-&= \vec x^T S^2 \vec x \\\\
-&= \vec x^T (Q \Lambda Q^T)^2 \vec x \\\\
-&= \vec x^T Q \Lambda^2 Q^T \vec x \\\\
-&= \vec x^T Q
-\begin{bmatrix}
-25 & 0 & 0 \\\\
-0 & 4 & 0 \\\\
-0 & 0 & 1
-\end{bmatrix}
-Q^T \vec x \\\\
-&= \begin{bmatrix} 3 & -4 & 1 \end{bmatrix}
-\begin{bmatrix}
-25 & 0 & 0 \\\\
-0 & 4 & 0 \\\\
-0 & 0 & 1
-\end{bmatrix}
-\begin{bmatrix} 3 \\\\ -4 \\\\ 1 \end{bmatrix} \\\\
-&= \boxed{290}
+\lVert S\vec x\rVert^2
+&=15^2\underbrace{(\vec v_1\cdot\vec v_1)}_{1}
++(-8)^2\underbrace{(\vec v_2\cdot\vec v_2)}_{1}
++(-1)^2\underbrace{(\vec v_3\cdot\vec v_3)}_{1} \\\\
+&=225+64+1 \\\\
+&=\boxed{290}
 \end{align*}
 $$
 </div>
 
-In this solution, we used the fact that <span class="math-inline">\\(\vec x = 3 \vec v&#95;1 - 4 \vec v&#95;2 + \vec v&#95;3 = Q \begin{bmatrix} 3 \\\\ -4 \\\\ 1 \end{bmatrix}\\)</span>, and since <span class="math-inline">\\(Q^T Q = I\\)</span> (if <span class="math-inline">\\(Q\\)</span>'s columns are the orthonormal <span class="math-inline">\\(\vec v&#95;i\\)</span>'s), then <span class="math-inline">\\(Q^T \vec x = Q^TQ \begin{bmatrix} 3 \\\\ -4 \\\\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\\\ -4 \\\\ 1 \end{bmatrix}\\)</span>.
+Notice that the question **never explicitly told us that the eigenvectors were orthogonal**. We had to deduce that using the fact that <span class="math-inline">\\(S\\)</span> is symmetric!
+
+**Approach 2 -- Using the result from part (a).**
+
+Alternatively, notice that
+
+<div class="math-display">
+$$
+\begin{align*}
+\lVert S\vec x\rVert^2
+&=(S\vec x)^T(S\vec x) \\\\
+&=\vec x^TS^TS\vec x \\\\
+&=\vec x^TS^2\vec x
+\end{align*}
+$$
+</div>
+
+where the last equality follows from the fact that <span class="math-inline">\\(S\\)</span> is symmetric.
+
+But we already know both <span class="math-inline">\\(\vec x\\)</span> and <span class="math-inline">\\(S^2\vec x\\)</span> from part (a)! So,
+
+<div class="math-display">
+$$
+\begin{align*}
+\lVert S\vec x\rVert^2
+&=\left(Q\begin{bmatrix}3\\\\-4\\\\1\end{bmatrix}\right)^T
+Q\begin{bmatrix}75\\\\-16\\\\1\end{bmatrix} \\\\
+&=\begin{bmatrix}3 & -4 & 1\end{bmatrix}
+\underbrace{Q^TQ}_{I}
+\begin{bmatrix}75\\\\-16\\\\1\end{bmatrix} \\\\
+&=3(75)+(-4)(-16)+1(1) \\\\
+&=\boxed{290}
+\end{align*}
+$$
+</div>
+
 </details>
 
 </div>
