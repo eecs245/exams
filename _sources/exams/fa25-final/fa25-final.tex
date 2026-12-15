@@ -570,15 +570,15 @@ So the number of unique colors is
 \end{solution}
 \end{subprob}
 
-\begin{subprob}(4 pts) Assume that not all wolverines in the dataset have the same \texttt{weight}, and that there is at least one wolverine with each color. \\
-    
+\begin{subprob}(4 pts) Assume that there is at least one wolverine of each color, and that at least two wolverines of the \textbf{same color} have different weights. \\
+
 What impact would dropping one of the color categories' columns from the design matrix $X$ have? \textbf{Select all that apply.} \\
 
 \squarebubble{It would decrease the rank of $X$.}
 
-\squarebubble{It would guarantee that $X$ invertible.}
+\squarebubble{It would guarantee that $X$ is invertible.}
 
-\correctsquarebubble{It would guarantee that $X^TX$ invertible.}
+\correctsquarebubble{It would guarantee that $X^TX$ is invertible.}
 
 \correctsquarebubble{It would guarantee the existence of a unique optimal parameter vector $\vec w^*$.}
 
@@ -587,7 +587,9 @@ What impact would dropping one of the color categories' columns from the design 
 \squarebubble{It would change $\text{colsp}(X)$.}
 
 \begin{solution}
-By dropping one of the color categories' columns from the design matrix $X$, we guarantee that the columns of $X$ are linearly independent. As discussed in the course notes, when one hot encoding, the sum of all 4 color columns is equal to the intercept column (of all ones); by dropping one of the 4 color columns, we don't lose any information but remove the linear dependence. (The other assumptions in the problem help guarantee this, too --- for instance, if all of the wolverines in the dataset have the same \texttt{weight}, then the \texttt{weight} column is a scalar multiple of the intercept column.)
+The 4 color columns add up to the intercept column. So, if we drop, say, the fourth color column, we can get it back by subtracting the first 3 color columns from the intercept column. This means that $\text{colsp}(X)$ doesn't change.
+
+Why are the remaining columns linearly independent? Suppose a linear combination of the intercept and the first 3 color columns is $\vec 0$. Looking at a wolverine of the fourth color tells us that the coefficient on the intercept is 0. Looking at a wolverine of each of the other 3 colors tells us that the other 3 coefficients are all 0, too. We'll see below why the \texttt{weight} column isn't in the span of these 4 columns.
 
 With that in mind, let's look at the options:
 
@@ -595,10 +597,26 @@ With that in mind, let's look at the options:
     \item It would decrease the rank of $X$. \textbf{False}: $\text{colsp}(X)$ doesn't change, so $\text{rank}(X)$ doesn't change.
     \item It would guarantee that $X$ is invertible. \textbf{False}: $X$ is not necessarily square!
     \item It would guarantee that $X^TX$ is invertible. \textbf{True}: If $X$'s columns are linearly independent, then $X^TX$ is invertible, since $\text{rank}(X) = \text{rank}(X^TX) = \text{\# columns in } X^TX$.
-    \item It would gaurantee the existence of a unique optimal parameter vector $\vec w^*$. \textbf{True}: If $X$'s columns are linearly independent, there is a unique $\vec w^*$.
+    \item It would guarantee the existence of a unique optimal parameter vector $\vec w^*$. \textbf{True}: If $X$'s columns are linearly independent, there is a unique $\vec w^*$.
     \item It would change $\text{nullsp}(X)$: \textbf{True}. With the redundant column, $X$ has a non-trivial null space, but without it, $X$'s null space is $\{ \vec 0 \}$.
     \item It would change $\text{colsp}(X)$: \textbf{False}, as discussed above.
 \end{itemize}
+
+\setlength{\parskip}{3pt}\textbf{Why is the assumption that at least two wolverines of the same color have different weights necessary?}
+
+When we originally gave this exam, we just said that not all wolverines had the same weight. A student on Ed pointed out that this wasn't quite enough, and gave the following counterexample.
+
+Suppose all of the wolverines of the first color weigh 10, all of the wolverines of the second color weigh 20, all of the wolverines of the third color weigh 30, and all of the wolverines of the fourth color weigh 40. Certainly, the wolverines don't all weigh the same!
+
+Now, suppose we drop the fourth color column. Can we still write the \texttt{weight} column as a linear combination of the remaining columns?
+
+Yes! Start everyone off at 40. Subtract 30 for wolverines of the first color, 20 for wolverines of the second color, and 10 for wolverines of the third color. In other words, if $\vec c_1$, $\vec c_2$, and $\vec c_3$ are the first 3 color columns, then
+\[
+\texttt{weight} = 40\vec 1 - 30\vec c_1 - 20\vec c_2 - 10\vec c_3.
+\]
+So, even after dropping a color column, the columns of $X$ are still linearly dependent, $X^TX$ isn't invertible, and there's no unique $\vec w^*$. With the original wording, we could only check the fifth box!
+
+So, how does the new assumption help? Take two wolverines of the same color with different weights. They have the same entries in the intercept and color columns, so \textbf{any} linear combination of those columns gives them the same value. But the \texttt{weight} column gives them different values!
 
 \end{solution}
 \end{subprob}
