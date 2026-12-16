@@ -648,6 +648,16 @@ from above, and realize the expression on the right is also equal to $\frac{1}{2
 
 Both equations say the same thing: $a_2 = 3a_1$, i.e. that $a_2$ must be triple $a_1$, so $\vec a$ is a scalar multiple of $\begin{bmatrix}1\\3\end{bmatrix}$. But, don't forget the added constraint that $2a_1 + a_2$ must be positive.
 
+\textbf{In particular, why isn't $\begin{bmatrix}-1\\-3\end{bmatrix}$ a valid answer?} While it lies on the right line geometrically, and even satisfies both equations above, we'd have
+\[
+\vec a \cdot \vec x =
+\begin{bmatrix}-1\\-3\end{bmatrix}
+\cdot
+\begin{bmatrix}2\\1\end{bmatrix}
+= -5
+\]
+which means that $f$ isn't even defined at $\begin{bmatrix}2\\1\end{bmatrix}$, let alone differentiable there!
+
 \end{solution}
 \end{subprob}
 

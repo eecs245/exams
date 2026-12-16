@@ -117,6 +117,20 @@ $$
 </div>
 
 Both equations say the same thing: <span class="math-inline">\\(a&#95;2 = 3a&#95;1\\)</span>, i.e. that <span class="math-inline">\\(a&#95;2\\)</span> must be triple <span class="math-inline">\\(a&#95;1\\)</span>, so <span class="math-inline">\\(\vec a\\)</span> is a scalar multiple of <span class="math-inline">\\(\begin{bmatrix}1\\\\3\end{bmatrix}\\)</span>. But, don't forget the added constraint that <span class="math-inline">\\(2a&#95;1 + a&#95;2\\)</span> must be positive.
+
+**In particular, why isn't <span class="math-inline">\\(\begin{bmatrix}-1\\\\-3\end{bmatrix}\\)</span> a valid answer?** While it lies on the right line geometrically, and even satisfies both equations above, we'd have
+
+<div class="math-display">
+$$
+\vec a \cdot \vec x =
+\begin{bmatrix}-1\\\\-3\end{bmatrix}
+\cdot
+\begin{bmatrix}2\\\\1\end{bmatrix}
+= -5
+$$
+</div>
+
+ which means that <span class="math-inline">\\(f\\)</span> isn't even defined at <span class="math-inline">\\(\begin{bmatrix}2\\\\1\end{bmatrix}\\)</span>, let alone differentiable there!
 </details>
 
 </div>
