@@ -42,7 +42,7 @@ $$
 $$
 </div>
 
- Since <span class="math-inline">\\(\|\vec u&#95;2\|=\sqrt{4+1+4}=3\\)</span>, one answer is
+ Since <span class="math-inline">\\(\lVert \vec u&#95;2 \rVert=\sqrt{4+1+4}=3\\)</span>, one answer is
 
 <div class="math-display">
 $$
@@ -131,7 +131,7 @@ $$
 <div class="assignment-part" markdown="1">
 <div class="assignment-part-label">c)</div>
 <div class="assignment-part-content" markdown="1">
-<span class="badge badge-points">4 pts</span> Which choice gives both the vector <span class="math-inline">\\(\vec w^\ast\\)</span> that minimizes <span class="math-inline">\\(\|\vec y-Z\vec w\|^2\\)</span> and the resulting projection, <span class="math-inline">\\(\vec p=Z\vec w^\ast\\)</span>?
+<span class="badge badge-points">4 pts</span> Which choice gives both the vector <span class="math-inline">\\(\vec w^\ast\\)</span> that minimizes <span class="math-inline">\\(\lVert \vec y-Z\vec w \rVert^2\\)</span> and the resulting projection, <span class="math-inline">\\(\vec p=Z\vec w^\ast\\)</span>?
 
 <span class="mc-bubble" aria-hidden="true"></span> A. <span class="math-inline">\\(\vec w^\ast=\begin{bmatrix}3\\\\1\end{bmatrix},\quad \vec p=3\vec q&#95;1+\vec q&#95;2\\)</span>
 
