@@ -535,3 +535,13 @@ body {
 html[data-reading-appearance="dark"] .exam-content img {
   background: #fff;
 }
+
+// Winter 2026 final, Problem 10 — original and modified Markov chains.
+.main-content img[src="imgs/tikz-4049c66dfd05.svg"],
+.main-content img[src="imgs/tikz-d6c2facf0597.svg"] {
+  display: block;
+  width: 34rem;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+}
