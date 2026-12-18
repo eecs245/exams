@@ -45,7 +45,7 @@ Since <span class="math-inline">\\(V\\)</span> is orthogonal, the rows of <span 
 <div class="assignment-part" markdown="1">
 <div class="assignment-part-label">c)</div>
 <div class="assignment-part-content" markdown="1">
-<span class="badge badge-points">2 pts</span> True or False: There exists some vector <span class="math-inline">\\(\vec z \in \mathbb{R}^{24}\\)</span> such that <span class="math-inline">\\(\tilde X \tilde X^T \vec z = 2 \vec z\\)</span>.
+<span class="badge badge-points">2 pts</span> True or False: There exists some **nonzero** vector <span class="math-inline">\\(\vec z \in \mathbb{R}^{24}\\)</span> such that <span class="math-inline">\\(\tilde X \tilde X^T \vec z = 2 \vec z\\)</span>.
 
 <div class="mc-options" markdown="span"><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> True</span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> False</span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> Impossible to tell</span></div>
 
@@ -53,7 +53,7 @@ Since <span class="math-inline">\\(V\\)</span> is orthogonal, the rows of <span 
 
 <div class="mc-options" markdown="span"><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> True</span><span class="mc-option"><span class="mc-bubble mc-correct" aria-hidden="true"></span> False</span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> Impossible to tell</span></div>
 
-This is **False**. The eigenvalues of <span class="math-inline">\\(\tilde X \tilde X^T\\)</span> are the squares of the singular values of <span class="math-inline">\\(\tilde X\\)</span>, so they are <span class="math-inline">\\(144\\)</span>, <span class="math-inline">\\(4\\)</span>, and <span class="math-inline">\\(0\\)</span>. Since 2 is not an eigenvalue of <span class="math-inline">\\(\tilde X \tilde X^T\\)</span>, no such vector <span class="math-inline">\\(\vec z\\)</span> exists.
+This is **False**. The eigenvalues of <span class="math-inline">\\(\tilde X \tilde X^T\\)</span> are the squares of the singular values of <span class="math-inline">\\(\tilde X\\)</span>, so they are <span class="math-inline">\\(144\\)</span>, <span class="math-inline">\\(4\\)</span>, and <span class="math-inline">\\(0\\)</span>. Since 2 is not an eigenvalue of <span class="math-inline">\\(\tilde X \tilde X^T\\)</span>, no such nonzero vector <span class="math-inline">\\(\vec z\\)</span> exists.
 </details>
 
 </div>

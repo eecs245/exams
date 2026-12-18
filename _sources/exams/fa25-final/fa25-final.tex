@@ -833,27 +833,15 @@ $$A^k \vec x = 40 \vec v_1 - 81 \vec v_2 + 64 \vec v_4$$
 \begin{subprob}(6 pts) What is the value of $k$? Select one of the answers below, then justify your answer in the box provided. \textit{Hint: If $A = V \Lambda V^{-1}$, what is $A^k$?}
 
 \begin{enumerate}
-    \item Answer: \: \: \bubble{$2$} \correctbubble{$3$} \bubble{$4$} \bubble{$5$}
+    \item Answer: \: \: \correctbubble{$2$} \correctbubble{$3$} \correctbubble{$4$} \correctbubble{$5$}
     \item Justify your answer in the box below. \\  \emptybox{6cm}{}
 \end{enumerate}
 \begin{solution}
-If $A = V\Lambda V^{-1}$, then
+\textbf{Correction:} All four choices work! Matching coefficients in the eigenvector basis gives
 \[
-A^k \vec x = 5\lambda_1^k \vec v_1 - 3\lambda_2^k \vec v_2 - 5\lambda_3^k \vec v_3 + \lambda_4^k \vec v_4.
+\lambda_1^k=8 \qquad \lambda_2^k=27 \qquad \lambda_3^k=0 \qquad \lambda_4^k=64
 \]
-Matching this with
-\[
-A^k \vec x = 40 \vec v_1 - 81 \vec v_2 + 64 \vec v_4
-\]
-gives
-\[
-\lambda_1^k = 8 \qquad \lambda_2^k = 27 \qquad \lambda_4^k = 64
-\]
-Among the answer choices, the only value of $k$ for which all three numbers are perfect $k$th powers is $k=3$:
-\[
-8 = 2^3 \qquad 27 = 3^3 \qquad 64 = 4^3
-\]
-Therefore, $\boxed{k = 3}$.
+For any listed $k$, we can choose $8^{1/k}, 27^{1/k}, 0, 64^{1/k}$ as the eigenvalues. The intended answer, $k=3$, is the only choice that works if we require integer eigenvalues, since $8=2^3$, $27=3^3$, and $64=4^3$.
 \end{solution}
     
 \end{subprob}
@@ -862,7 +850,7 @@ Therefore, $\boxed{k = 3}$.
 
 \bubble{$\vec v_1$} \bubble{$\vec v_2$} \bubble{$\vec v_3$} \correctbubble{$\vec v_4$}
 \begin{solution}
-From part \textbf{c)}, the relevant eigenvalues have magnitudes 2, 3, 0, and 4. As $k \to \infty$, the component corresponding to the largest eigenvalue magnitude dominates, so the direction of $A^k \vec x$ approaches the direction of $\boxed{\vec v_4}$.
+From part \textbf{c)}, $|\lambda_4|^k = 64 > 27 > 8 > 0$, so $\lambda_4$ has the largest magnitude for every possible value of $k$. Thus, the $\vec v_4$ component dominates as $k \to \infty$, and the direction of $A^k \vec x$ approaches that of $\boxed{\vec v_4}$.
 \end{solution}
 \end{subprob}
 
@@ -950,11 +938,11 @@ Since $V$ is orthogonal, the rows of $V^T$ must be orthonormal, so $\vec v_2^T$ 
 \end{solution}
 \end{subprob}
 
-\begin{subprob}(2 pts) True or False: There exists some vector $\vec z \in \mathbb{R}^{24}$ such that $\tilde X \tilde X^T \vec z = 2 \vec z$. \\
+\begin{subprob}(2 pts) True or False: There exists some \textbf{nonzero} vector $\vec z \in \mathbb{R}^{24}$ such that $\tilde X \tilde X^T \vec z = 2 \vec z$. \\
 
 \bubble{True} \correctbubble{False} \bubble{Impossible to tell}
 \begin{solution}
-This is \textbf{False}. The eigenvalues of $\tilde X \tilde X^T$ are the squares of the singular values of $\tilde X$, so they are $144$, $4$, and $0$. Since 2 is not an eigenvalue of $\tilde X \tilde X^T$, no such vector $\vec z$ exists.
+This is \textbf{False}. The eigenvalues of $\tilde X \tilde X^T$ are the squares of the singular values of $\tilde X$, so they are $144$, $4$, and $0$. Since 2 is not an eigenvalue of $\tilde X \tilde X^T$, no such nonzero vector $\vec z$ exists.
 \end{solution}
 \end{subprob}
 

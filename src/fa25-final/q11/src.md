@@ -70,41 +70,17 @@ Justify your answer in the box below.
 
 <details markdown="1"><summary>Solution</summary>
 
-<div class="mc-options" markdown="span"><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(2\\)</span></span><span class="mc-option"><span class="mc-bubble mc-correct" aria-hidden="true"></span> <span class="math-inline">\\(3\\)</span></span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(4\\)</span></span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(5\\)</span></span></div>
+<div class="mc-options" markdown="span"><span class="mc-option"><span class="mc-bubble mc-correct" aria-hidden="true"></span> <span class="math-inline">\\(2\\)</span></span><span class="mc-option"><span class="mc-bubble mc-correct" aria-hidden="true"></span> <span class="math-inline">\\(3\\)</span></span><span class="mc-option"><span class="mc-bubble mc-correct" aria-hidden="true"></span> <span class="math-inline">\\(4\\)</span></span><span class="mc-option"><span class="mc-bubble mc-correct" aria-hidden="true"></span> <span class="math-inline">\\(5\\)</span></span></div>
 
-If <span class="math-inline">\\(A = V\Lambda V^{-1}\\)</span>, then
-
-<div class="math-display">
-$$
-A^k \vec x = 5\lambda_1^k \vec v_1 - 3\lambda_2^k \vec v_2 - 5\lambda_3^k \vec v_3 + \lambda_4^k \vec v_4.
-$$
-</div>
-
- Matching this with
+**Correction:** All four choices work! Matching coefficients in the eigenvector basis gives
 
 <div class="math-display">
 $$
-A^k \vec x = 40 \vec v_1 - 81 \vec v_2 + 64 \vec v_4
+\lambda_1^k=8 \qquad \lambda_2^k=27 \qquad \lambda_3^k=0 \qquad \lambda_4^k=64
 $$
 </div>
 
- gives
-
-<div class="math-display">
-$$
-\lambda_1^k = 8 \qquad \lambda_2^k = 27 \qquad \lambda_4^k = 64
-$$
-</div>
-
- Among the answer choices, the only value of <span class="math-inline">\\(k\\)</span> for which all three numbers are perfect <span class="math-inline">\\(k\\)</span>th powers is <span class="math-inline">\\(k=3\\)</span>:
-
-<div class="math-display">
-$$
-8 = 2^3 \qquad 27 = 3^3 \qquad 64 = 4^3
-$$
-</div>
-
- Therefore, <span class="math-inline">\\(\boxed{k = 3}\\)</span>.
+ For any listed <span class="math-inline">\\(k\\)</span>, we can choose <span class="math-inline">\\(8^{1/k}, 27^{1/k}, 0, 64^{1/k}\\)</span> as the eigenvalues. The intended answer, <span class="math-inline">\\(k=3\\)</span>, is the only choice that works if we require integer eigenvalues, since <span class="math-inline">\\(8=2^3\\)</span>, <span class="math-inline">\\(27=3^3\\)</span>, and <span class="math-inline">\\(64=4^3\\)</span>.
 </details>
 </li>
 </ol>
@@ -123,7 +99,7 @@ $$
 
 <div class="mc-options" markdown="span"><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(\vec v&#95;1\\)</span></span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(\vec v&#95;2\\)</span></span><span class="mc-option"><span class="mc-bubble" aria-hidden="true"></span> <span class="math-inline">\\(\vec v&#95;3\\)</span></span><span class="mc-option"><span class="mc-bubble mc-correct" aria-hidden="true"></span> <span class="math-inline">\\(\vec v&#95;4\\)</span></span></div>
 
-From part **c)**, the relevant eigenvalues have magnitudes 2, 3, 0, and 4. As <span class="math-inline">\\(k \to \infty\\)</span>, the component corresponding to the largest eigenvalue magnitude dominates, so the direction of <span class="math-inline">\\(A^k \vec x\\)</span> approaches the direction of <span class="math-inline">\\(\boxed{\vec v&#95;4}\\)</span>.
+From part **c)**, <span class="math-inline">\\(|\lambda&#95;4|^k = 64 &gt; 27 &gt; 8 &gt; 0\\)</span>, so <span class="math-inline">\\(\lambda&#95;4\\)</span> has the largest magnitude for every possible value of <span class="math-inline">\\(k\\)</span>. Thus, the <span class="math-inline">\\(\vec v&#95;4\\)</span> component dominates as <span class="math-inline">\\(k \to \infty\\)</span>, and the direction of <span class="math-inline">\\(A^k \vec x\\)</span> approaches that of <span class="math-inline">\\(\boxed{\vec v&#95;4}\\)</span>.
 </details>
 
 </div>
