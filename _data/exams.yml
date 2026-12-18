@@ -29,6 +29,13 @@
   pdf: resources/exams/fa26-mt2.pdf
   solutions: resources/exams/fa26-mt2-solutions.pdf
 
+- id: fa26-final
+  term: Fall 2026
+  exam: Final Exam
+  label: Final
+  pdf: resources/exams/fa26-final.pdf
+  solutions: resources/exams/fa26-final-solutions.pdf
+
 - id: sp26-mt1
   term: Spring 2026
   exam: Midterm 1

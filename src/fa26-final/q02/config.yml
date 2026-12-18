@@ -1,0 +1,9 @@
+# Hand-editable; conversion never overwrites this file.
+# Keys: title, points, flags (list), video (whole problem), video_<part> (e.g. video_c).
+title:
+points: 12
+flags:
+part_averages:
+  a: 5.239437
+  b: 1.971831
+  c: 1.070423

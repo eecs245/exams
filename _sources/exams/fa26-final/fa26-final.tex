@@ -1,0 +1,940 @@
+% !TEX program = xelatex
+% EECS 245, Fall 2026 Final Exam. Worked solutions.
+\documentclass[11pt,twoside]{article}
+\usepackage{../../eecs245}
+\enablesolutions
+\enablestudentinfo
+\enableexam
+\DeclareSymbolFont{operators}{OT1}{cmr}{m}{n}
+\DeclareSymbolFont{letters}{OML}{cmm}{m}{it}
+\DeclareSymbolFont{symbols}{OMS}{cmsy}{m}{n}
+\setlength{\headheight}{14pt}
+\raggedbottom
+\renewcommand{\examuniqnameheader}{%
+  \ifnum\value{page}>2\relax
+    \ifodd\value{page}%
+      \makebox[0pt][r]{\textbf{uniqname:} \rule{5cm}{0.4pt}}%
+    \fi
+  \fi
+}
+\newcommand{\examtag}[1]{{
+\newcommand{\lattedata}{%
+  \begin{array}{c|cc|c}
+  i&\texttt{size}_i&\texttt{oat}_i&y_i\\\hline
+  1&\text{small}&0&3\\
+  2&\text{small}&1&5\\
+  3&\text{large}&1&7\\
+  4&\text{large}&0&5
+  \end{array}%
+}
+\newcommand{\coursename}{EECS 245}
+\newcommand{\term}{Fall 2026 at the University of Michigan}
+\newcommand{\assignment}{Final Exam}
+\newcommand{\submissioninstructions}{
+\textbf{Instructions}
+\begin{itemize}
+\item The student exam consists of 13 problems, worth a total of 130 points, spread across 16 pages (8 sheets of paper). \textbf{All problems count towards your Final Exam score.} Problems 1-4 also count towards your Midterm 1 redemption score, and Problems 5-8 also count towards your Midterm 2 redemption score.
+\item You have 120 minutes to complete this exam, unless you have extended-time accommodations through SSD.
+\item Write your uniqname in the top right corner of each page where a space is provided.
+\item When a large box is provided, \textbf{you must show all of your work and justify your thinking} there. Write your final answer in the small box, if one is provided. We will not grade work that appears outside the space provided.
+\item For multiple choice problems, completely fill in bubbles and square boxes. If we cannot tell which option(s) you selected, you may lose points.\\
+\bubble{A bubble means that you should only select one choice.}\\
+\squarebubble{A square box means that you should select all that apply.}
+\item You may refer to \textbf{three double-sided 8.5x11'' handwritten notes sheets} that you wrote yourself. Other than that, you may not refer to any other resources or technology during the exam (no phones, watches, or calculators).
+\end{itemize}
+}
+\newcommand{\openframe}[1]{%
+  \par\noindent\fbox{\rule{0pt}{#1}\hspace{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}}\par
+}
+\newcommand{\examspacing}{%
+  \setlength{\parskip}{4pt}%
+  \setlength{\abovedisplayskip}{4pt}%
+  \setlength{\belowdisplayskip}{4pt}%
+  \setlength{\abovedisplayshortskip}{2pt}%
+  \setlength{\belowdisplayshortskip}{3pt}%
+  \tcbset{before skip=4pt,after skip=4pt,boxsep=0.6mm}%
+}
+\begin{document}
+\makemytitle{\coursename}{\term}{\assignment}{}{\submissioninstructions}
+{\bubble{1206 DOW} \bubble{1010 DOW} \bubble{1003 EECS} \bubble{4901 BBB}}
+\vspace{0.5em}
+You are to abide by the University of Michigan/Engineering Honor Code. To receive a grade, please sign below to signify that you have kept the Honor Code pledge.
+
+\textit{I have neither given nor received aid on this exam, nor have I concealed any violations of the Honor Code.}
+\openframe{1.3cm}
+
+\newpage
+\null\vspace{9cm}
+\begin{center}This page has been intentionally left blank.\end{center}
+\newpage
+
+\examspacing
+\textbf{Tip: Skim through the entire exam before starting to work on it.}
+
+% 1
+\begin{prob}[(10 pts)]
+\setlength{\jot}{1.5pt}
+\tcbset{boxsep=0.25mm}
+Consider a dataset of four values $y_1,y_2,y_3,y_4$, sorted in non-decreasing order:
+\[
+y_1\leq y_2\leq y_3\leq y_4
+\]
+Suppose we know the following about the constant model $h(x_i)=w$:
+\begin{itemize}[topsep=0.3em,itemsep=0.25em,parsep=0pt]
+\item The smallest possible mean absolute error is 3.
+\item The set of \textbf{all} values of $w$ that minimize mean absolute error is the interval $[4,7]$.
+\end{itemize}
+\begin{subprob}(2 pts) Find $y_2$ and $y_3$.
+\[
+y_2=\minibox{1.45cm}{$4$}[0.65cm]\qquad y_3=\minibox{1.45cm}{$7$}[0.65cm]
+\]
+\begin{solution}
+Recall that the median minimizes mean absolute error. With four sorted values, the set of \textbf{all} minimizers is the entire interval between the two middle values, $[y_2,y_3]$. We're told this interval is $[4,7]$, so $\boxed{y_2=4}$ and $\boxed{y_3=7}$.
+\end{solution}
+\end{subprob}
+\begin{subprob}(4 pts) Find $y_4-y_1$, the difference between the largest and smallest values.
+\begin{solution}
+Any $w$ in $[4,7]$ gives us a mean absolute error of 3. Let's pick $w=4$ so one of the four absolute errors is 0.
+\begin{align*}
+3&=\frac{1}{4}\big(|y_1-4|+|4-4|+|7-4|+|y_4-4|\big)\\
+12&=(4-y_1)+0+3+(y_4-4)\\
+12&=3+y_4-y_1
+\end{align*}
+Here we used $y_1\leq 4\leq y_4$. So, $\boxed{y_4-y_1=9}$.
+
+\smallskip
+Just to illustrate, we'd get the same answer if we computed the mean absolute error from $w=5$ (which is also a minimizer):
+\begin{align*}
+3&=\frac{1}{4}\big(|y_1-5|+|4-5|+|7-5|+|y_4-5|\big)\\
+12&=(5-y_1)+1+2+(y_4-5)\\
+12&=3+y_4-y_1\qquad\Longrightarrow\qquad \boxed{y_4-y_1=9}
+\end{align*}
+In both cases, the distances from $w$ to $y_1$ and $y_4$ add up to $y_4-y_1$. That's why we can find the difference without knowing either value!
+\end{solution}
+\end{subprob}
+\begin{subprob}(4 pts) Now, also suppose $w=6$ minimizes mean \textbf{squared} error on this dataset. Find $y_4$.
+\begin{solution}
+The constant prediction that minimizes mean \textbf{squared} error is the mean. So,
+\[
+6=\frac{y_1+4+7+y_4}{4}
+\quad\Longrightarrow\quad y_1+y_4=24-11=13
+\]
+Adding the equation from part (b) eliminates $y_1$.
+\[
+(y_1+y_4)+(y_4-y_1)=13+9
+\quad\Longrightarrow\quad 2y_4=22
+\quad\Longrightarrow\quad \boxed{y_4=11}
+\]
+As a check, the four values are $2,4,7,11$. Their mean is 6, and predicting 4 gives a mean absolute error of $\frac{2+0+3+7}{4}=3$.
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 2
+\begin{prob}[(12 pts)]
+Consider a dataset of $n$ points, $(x_1,y_1),\ldots,(x_n,y_n)$. The mean and standard deviation of the \mbox{$x$-values} are 0 and 1, respectively. That is,
+\[
+\bar x=0\qquad\qquad\sigma_x=\sqrt{\frac{1}{n}\sum_{i=1}^n (x_i-\bar x)^2}=1
+\]
+The line that minimizes mean squared error (MSE) is $h(x_i)=2+3x_i$.
+
+\begin{subprob}(6 pts) Find the following quantities. Give your answers as numbers with no variables.
+\[
+\bar y=\minibox{1.45cm}{$2$}[0.65cm]\qquad\qquad\qquad
+\frac{1}{n}\sum_{i=1}^n x_i^2=\minibox{1.45cm}{$1$}[0.65cm]
+\]
+\begin{solution}
+The regression line passes through $(\bar x,\bar y)$, so $\bar y=h(\bar x)=2+3(0)=\boxed{2}$.
+
+\smallskip
+For the second quantity, let's start with the standard deviation we're given.
+\[
+\sigma_x=\sqrt{\frac{1}{n}\sum_{i=1}^n (x_i-\bar x)^2}=1
+\]
+Plugging in $\bar x=0$ and squaring both sides gives
+\[
+\sqrt{\frac{1}{n}\sum_{i=1}^n (x_i-0)^2}=1
+\quad\Longrightarrow\quad
+\frac{1}{n}\sum_{i=1}^n x_i^2=1^2=\boxed{1}
+\]
+\end{solution}
+\end{subprob}
+
+Now, we move each point \textbf{halfway} to the regression line. We replace $(x_i,y_i)$ with $(x_i,z_i)$, where
+\[
+z_i=\frac{y_i+h(x_i)}{2}
+\]
+For instance, if $(-1,3)$ was in the original dataset, we'd replace it with $(-1,1)$.
+
+It turns out that the line $g$ that minimizes MSE on the new dataset is \textbf{the same line as before}! That~is, $g(x_i)=h(x_i)=2+3x_i$.
+
+\begin{subprob}(4 pts) The MSE of $h$ on the original dataset is 20. Find the MSE of $g$ on the new dataset.
+
+\textit{Hint: How does $z_i-g(x_i)$ compare to $y_i-h(x_i)$?}
+\begin{solution}
+The prediction stays put, so moving halfway to it cuts each error in half.
+\[
+z_i-g(x_i)=\frac{y_i+h(x_i)}2-h(x_i)=\frac{y_i-h(x_i)}2
+\]
+When we \textbf{square} the errors, the factor of $\frac12$ becomes $\frac14$. So,
+\[
+\frac1n\sum_{i=1}^n\big(z_i-g(x_i)\big)^2
+=\frac14\cdot\frac1n\sum_{i=1}^n\big(y_i-h(x_i)\big)^2
+=\frac14\cdot20=\boxed{5}
+\]
+\end{solution}
+\end{subprob}
+\newpage
+\begin{subprob}(2 pts) Let $r$ be the correlation between $x$ and $y$, and $r'$ the correlation between $x$ and $z$. Given the information in part (b), which of the following is true?
+\par\smallskip
+\bubble{$r'<r$}\qquad\bubble{$r'=r$}\qquad\correctbubble{$r'>r$}\qquad\bubble{Impossible to tell}
+\begin{solution}
+\textbf{We intended for you to answer this one intuitively, without using a formula!} The points are now more tightly clustered around the same upward-sloping line. So the correlation gets closer to 1, i.e., $\boxed{r'>r}$.
+
+\smallskip
+Here's what this looks like for one possible dataset. The two plots use the same scale. In blue, we've highlighted the point $(-1,3)$ from the example and its new location, $(-1,1)$.
+
+\begin{center}
+% Both panels use the same x-values and the same fitted line.
+% Each pair in the loop is an x-value and its original residual.
+\begin{tikzpicture}[x=1.43cm,y=0.285cm,>=stealth]
+\foreach \shift/\factor/\response/\captiontext in {0/1/y/Original dataset,4.95/0.5/z/New dataset}{
+  \begin{scope}[shift={(\shift,0)}]
+    \node[font=\small\bfseries] at (0,13.6) {\captiontext};
+    \foreach \tick in {-8,-4,0,4,8}{
+      \draw[gray!28] (-1.95,\tick) -- (1.95,\tick);
+      \node[left,font=\scriptsize] at (-1.95,\tick) {$\tick$};
+    }
+    \draw[->,gray] (-1.95,-10)--(2.08,-10) node[right,black] {$x$};
+    \draw[->,gray] (-1.95,-10)--(-1.95,11.35) node[above,black] {$\response$};
+    \foreach \tick in {-1,0,1}{
+      \draw[gray] (\tick,-10)--(\tick,-10.32) node[below,black,font=\scriptsize] {$\tick$};
+    }
+    \draw[black,thick] (-1.95,-3.85)--(1.95,7.85);
+    \foreach \xi/\err in {-1.6/2,-1.3/-7,-1/4,-0.7/-5,-0.5/1,-0.1/5,0.1/2,0.5/4,0.7/-7,1/5,1.3/1,1.6/-5}{
+      \pgfmathsetmacro{\fit}{2+3*\xi}
+      \pgfmathsetmacro{\obs}{\fit+\factor*\err}
+      \draw[densely dashed,gray!85] (\xi,\fit)--(\xi,\obs);
+      \fill (\xi,\obs) circle[radius=1.85pt];
+    }
+    \draw[blue!80!black,thick] (-1,-1)--(-1,{-1+4*\factor});
+    \fill[blue!80!black] (-1,{-1+4*\factor}) circle[radius=2.5pt];
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\smallskip
+If you'd like to see why this works algebraically, recall two relationships from Chapter 2.5 of the notes.
+\[
+w_1^*=r\frac{\sigma_y}{\sigma_x}\qquad\qquad
+\text{minimum MSE}=\sigma_y^2(1-r^2)
+\]
+Both regression lines have slope 3, and $\sigma_x=1$. So the first relationship tells us that
+\[
+3=r\frac{\sigma_y}{1}=r\sigma_y\qquad\qquad 3=r'\frac{\sigma_z}{1}=r'\sigma_z
+\]
+From part (b), the MSEs are 20 and 5, respectively. Substituting into the second relationship gives
+\begin{align*}
+20&=(1-r^2)\sigma_y^2=\sigma_y^2-(r\sigma_y)^2=\sigma_y^2-3^2 &&\Longrightarrow\quad \sigma_y^2=29\\
+5&=(1-(r')^2)\sigma_z^2=\sigma_z^2-(r'\sigma_z)^2=\sigma_z^2-3^2 &&\Longrightarrow\quad \sigma_z^2=14
+\end{align*}
+Solving for the two correlations gives
+\[
+r'=\frac{3}{\sigma_z}=\frac{3}{\sqrt{14}}>\frac{3}{\sqrt{29}}=\frac{3}{\sigma_y}=r
+\]
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 3
+\begin{prob}[(9 pts)]
+Suppose $\vec x\in\mathbb R^{10}$ is a vector with components $x_1,x_2,\ldots,x_{10}$ such that
+\[
+x_1+x_2+\dots+x_{10}=12
+\qquad\qquad
+\|\vec x\|=6
+\]
+How few \textbf{non-zero} components can $\vec x$ have? Let's investigate! Let $k$ be the number of non-zero components of $\vec x$. Define $\vec v\in\mathbb R^{10}$ as follows:
+\[
+v_i=\begin{cases}
+1 & \text{if }x_i\neq 0\\
+0 & \text{if }x_i=0
+\end{cases}
+\]
+\begin{subprob}(4 pts) Find $\vec x\cdot\vec v$ and $\|\vec v\|$. Give your answers in terms of $k$ and/or constants.
+\begin{solution}
+What does multiplying $x_i$ by $v_i$ do? If $x_i$ is non-zero, we multiply it by 1. If $x_i$ is 0, we multiply it by 0, and the result is still 0. Either way, $x_iv_i=x_i$. So,
+\[
+\vec x\cdot\vec v=\sum_{i=1}^{10}x_iv_i=\sum_{i=1}^{10}x_i=\boxed{12}
+\]
+Also, $\vec v$ has exactly $k$ ones and $10-k$ zeros. Grouping like terms gives
+\begin{align*}
+\|\vec v\|&=\sqrt{v_1^2+\dots+v_{10}^2}\\
+&=\sqrt{\underbrace{1^2+1^2+\dots+1^2}_{k\text{ ones}}+\underbrace{0^2+0^2+\dots+0^2}_{10-k\text{ zeros}}}\\
+&=\sqrt{k\cdot 1^2+(10-k)\cdot 0^2}=\boxed{\sqrt{k}}
+\end{align*}
+\end{solution}
+\end{subprob}
+\begin{subprob}(5 pts) Apply the Cauchy--Schwarz inequality to $\vec x$ and $\vec v$. Then, fill in the blank with the largest possible integer that makes the statement true.\par\smallskip
+\centerline{$\vec x$ must have at least \, $\minibox{1.45cm}{$4$}[0.65cm]$ \, non-zero components.}
+\begin{solution}
+The Cauchy--Schwarz inequality tells us that
+\[
+|\vec x\cdot\vec v|\leq \|\vec x\|\|\vec v\|
+\]
+This is exactly why we picked $\vec v$ the way we did. Its length depends on how many non-zero components $\vec x$ has, and its dot product with $\vec x$ is the sum we're given. Substituting the results from part (a) gives
+\[
+12\leq 6\sqrt{k}\quad\Longrightarrow\quad 2\leq \sqrt{k}
+\quad\Longrightarrow\quad \boxed{k\geq 4}
+\]
+Though it wasn't necessary to answer the question, let's verify that there actually exists an $\vec x$ with just four non-zero components that satisfies the constraints in the problem.
+
+\smallskip
+Can we actually get away with just four non-zero components? For equality in Cauchy--Schwarz, we'd like $\vec x$ to be a scalar multiple of $\vec v$. That means all four non-zero components should be equal. To get a sum of 12, make each one $\frac{12}{4}=3$.
+
+\smallskip
+Sure enough, if the first four components are 3 and the remaining six are 0, then
+\[
+x_1+\dots+x_{10}=4\cdot 3=12\qquad\qquad
+\|\vec x\|=\sqrt{4\cdot 3^2}=6
+\]
+So 4 works, and we can't replace it with a larger integer.
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 4
+\begin{prob}[(7 pts)]
+Consider the subspace $S=\text{span}(\{\vec s_1,\vec s_2\})$, where
+\[
+\vec s_1=\begin{bmatrix}1\\0\\1\\2\end{bmatrix},
+\qquad
+\vec s_2=\begin{bmatrix}0\\1\\1\\-1\end{bmatrix}
+\]
+\begin{subprob}(3 pts) What is the projection of $\vec s_1$ onto $\vec s_2$?
+\par\smallskip
+\bubble{$\vec 0$}\qquad\bubble{$-\vec s_2$}\qquad\bubble{$-\dfrac{1}{6}\vec s_1$}\qquad\correctbubble{$-\dfrac{1}{3}\vec s_2$}\qquad\bubble{$\dfrac{1}{3}\vec s_2$}
+\begin{solution}
+The projection of $\vec s_1$ onto $\vec s_2$ has to be a scalar multiple of $\vec s_2$. To find the scalar, we compute
+\begin{align*}
+\vec s_1\cdot\vec s_2&=1(0)+0(1)+1(1)+2(-1)=-1\\
+\vec s_2\cdot\vec s_2&=0^2+1^2+1^2+(-1)^2=3
+\end{align*}
+So the projection is
+\[
+\frac{\vec s_1\cdot\vec s_2}{\vec s_2\cdot\vec s_2}\vec s_2
+=\boxed{-\frac{1}{3}\vec s_2}
+\]
+\end{solution}
+\end{subprob}
+\medskip
+\begin{subprob}(4 pts) Suppose $\vec u\in S$. The first two components of $\vec u$ are 3 and 2, respectively. Find $a$ and $b$, the last two components of $\vec u$.
+\[
+\vec u=\begin{bmatrix}3\\2\\a\\b\end{bmatrix}
+\]
+\begin{solution}
+Since $\vec u\in S$, we can write $\vec u=c_1\vec s_1+c_2\vec s_2$ for some scalars $c_1$ and $c_2$. Let's see what this linear combination looks like.
+\[
+\begin{bmatrix}3\\2\\a\\b\end{bmatrix}
+=c_1\begin{bmatrix}1\\0\\1\\2\end{bmatrix}
++c_2\begin{bmatrix}0\\1\\1\\-1\end{bmatrix}
+=\begin{bmatrix}c_1\\c_2\\c_1+c_2\\2c_1-c_2\end{bmatrix}
+\]
+Only $\vec s_1$ contributes to the first component, and only $\vec s_2$ contributes to the second. So we can read off $c_1=3$ and $c_2=2$ right away! The last two components are then
+\[
+a=3+2=\boxed{5}\qquad\qquad b=2(3)-2=\boxed{4}
+\]
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 5
+\begin{prob}[(14 pts)]
+\tcbset{boxsep=0.25mm}
+Consider the plane in $\mathbb R^3$ given by the equation $z=x+y$.
+
+Suppose $T:\mathbb R^3\to\mathbb R^3$ is a linear transformation that leaves the first two components of its input alone and sets the third component so that the output is on the plane. For instance,
+\[
+T\left(\begin{bmatrix}4\\-1\\7\end{bmatrix}\right)=\begin{bmatrix}4\\-1\\3\end{bmatrix}
+\]
+\begin{subprob}(2 pts) Find the matrix $A$ such that $T(\vec x)=A\vec x$ for all $\vec x\in\mathbb R^3$.
+\begin{solution}
+For an input with components $x$, $y$, and $z$, the first two components of the output are $x$ and $y$. To land on the plane, the third component has to be $x+y$. So,
+\[
+T\left(\begin{bmatrix}x\\y\\z\end{bmatrix}\right)
+=\begin{bmatrix}x\\y\\x+y\end{bmatrix}
+=\underbrace{\begin{bmatrix}1&0&0\\0&1&0\\1&1&0\end{bmatrix}}_{A}
+\begin{bmatrix}x\\y\\z\end{bmatrix}
+\]
+The last column of $A$ is all zeros since changing $z$ doesn't change the output.
+\end{solution}
+\end{subprob}
+\begin{subprob}(1 pt) Find the rank of $A$.
+\hfill $\text{rank}(A)=\minibox{1.45cm}{$2$}[0.65cm]$
+\begin{solution}
+The first two columns are linearly independent, and the third is $\vec 0$. So the column space is two-dimensional, just as we'd expect since it's the plane $z=x+y$.
+\end{solution}
+\end{subprob}
+\begin{subprob}(4 pts) Give \textbf{one} basis for each of the following subspaces.
+\hfill (i) $\text{nullsp}(A)$\hspace{1.5em}(ii) $\text{nullsp}(A^T)$
+\begin{solution}
+$A$ and $A^T$ are both $3\times 3$ and both have rank 2. By the Rank--Nullity Theorem, each null space has dimension $3-2=1$, so each basis needs just \textbf{one} non-zero vector.
+
+\smallskip
+What linear combination of the columns of each matrix gives $\vec 0$?
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=0.4em]
+\item The last column of $A$ is already the zero vector, so we can use just that column.
+\[
+A\begin{bmatrix}0\\0\\1\end{bmatrix}=\vec 0
+\qquad\Longrightarrow\qquad
+\boxed{\left\{\begin{bmatrix}0\\0\\1\end{bmatrix}\right\}}
+\text{ is a basis for }\text{nullsp}(A)
+\]
+\item The first two columns of $A^T$ add up to the third. So,
+\[
+A^T=\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix}
+\qquad
+\begin{bmatrix}1\\0\\0\end{bmatrix}
++\begin{bmatrix}0\\1\\0\end{bmatrix}
+-\begin{bmatrix}1\\1\\0\end{bmatrix}=\vec 0
+\]
+The coefficients of this linear combination are 1, 1, and $-1$. Hence,
+\[
+A^T\begin{bmatrix}1\\1\\-1\end{bmatrix}=\vec 0
+\qquad\Longrightarrow\qquad
+\boxed{\left\{\begin{bmatrix}1\\1\\-1\end{bmatrix}\right\}}
+\text{ is a basis for }\text{nullsp}(A^T)
+\]
+\end{enumerate}
+\end{solution}
+\end{subprob}
+\newpage
+
+Recall that the plane in $\mathbb R^3$ is given by $z=x+y$. The linear transformation $T$ leaves the first two components of its input alone and sets the third component so that the output is on the plane.
+\[
+T(\vec x)=A\vec x
+\qquad\qquad
+T\left(\begin{bmatrix}4\\-1\\7\end{bmatrix}\right)=\begin{bmatrix}4\\-1\\3\end{bmatrix}
+\]
+\begin{subprob}(2 pts) Identify whether each statement is true or false.
+\begin{enumerate}[label=(\roman*),itemsep=0.6em]
+\item (1 pt) $A^2=A$. \hfill\correctbubble{True}\bubble{False}
+\item (1 pt) $A^TA$ is invertible. \hfill\bubble{True}\correctbubble{False}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=0.4em]
+\item \textbf{True.} After we apply $T$ once, the third component is already the sum of the first two. What happens if we apply $T$ again? Nothing changes! So $A^2\vec x=A\vec x$ for every $\vec x$, which means $A^2=A$.
+\item \textbf{False.} From part (c), we know that $A\vec e_3=\vec 0$, where $\vec e_3$ is the third standard basis vector. Then
+\[
+A^TA\vec e_3=A^T(A\vec e_3)=A^T\vec 0=\vec 0
+\]
+Since $A^TA$ sends a non-zero vector to $\vec 0$, it can't be invertible.
+\end{enumerate}
+\end{solution}
+\end{subprob}
+\begin{subprob}(5 pts) Show that the following statement is false:
+\begin{quote}
+\textit{For every $\vec x\in\mathbb R^3$, $A\vec x$ is the orthogonal projection of $\vec x$ onto the plane.}
+\end{quote}
+You may do so by providing a counterexample or by making an argument about orthogonality.
+
+\textit{Hint: In the example above, if $A\vec x$ were the orthogonal projection of $\vec x$ onto the plane, what would $\vec x-A\vec x$ have to be orthogonal to?}
+\begin{solution}
+If $A\vec x$ were the orthogonal projection of $\vec x$ onto the plane, the error vector $\vec x-A\vec x$ would be orthogonal to \textbf{every} vector in the plane. In particular, it would be orthogonal to $A\vec x$ itself!
+
+\smallskip
+Let's use the example in the question. The error vector is
+\[
+\vec x-A\vec x
+=\begin{bmatrix}4\\-1\\7\end{bmatrix}-\begin{bmatrix}4\\-1\\3\end{bmatrix}
+=\begin{bmatrix}0\\0\\4\end{bmatrix}
+\]
+Taking the dot product with $A\vec x$ gives
+\[
+(\vec x-A\vec x)\cdot A\vec x
+=\begin{bmatrix}0\\0\\4\end{bmatrix}\cdot\begin{bmatrix}4\\-1\\3\end{bmatrix}
+=0(4)+0(-1)+4(3)=12\neq 0
+\]
+So the statement is \textbf{false}.
+
+\smallskip
+Geometrically, $T$ only changes the third coordinate. An \textit{orthogonal} projection would move the point along a normal to the plane. From $x+y-z=0$, we see that a normal is $\begin{bmatrix}1\\1\\-1\end{bmatrix}$, so moving along it changes all three coordinates.
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 6
+
+\begin{prob}[(12 pts)]
+
+We'd like to predict the price $y_i$, in dollars, of latte $i$ at a coffee shop in Ann Arbor.
+
+\medskip
+$\texttt{oat}_i$ is 1 if latte $i$ is made with oat milk and 0 otherwise.
+
+
+\centering
+\[
+\begin{array}{c|cc|c}
+  i&\texttt{size}_i&\texttt{oat}_i&y_i\\\hline
+  1&\text{small}&0&3\\
+  2&\text{small}&1&5\\
+  3&\text{large}&1&7\\
+  4&\text{large}&0&5
+  \end{array}
+\]
+
+
+First, we use \textbf{only} \texttt{size}. We one-hot encode it, keep both categories, and minimize MSE.
+\[
+h(\vec x_i)=w_0+w_1\cdot\texttt{small}_i+w_2\cdot\texttt{large}_i
+\]
+\begin{subprob}(4 pts) Write the design matrix $X$.
+\begin{solution}
+
+The columns correspond to the intercept, \texttt{small}, and \texttt{large}, respectively. The first two lattes are small and the last two are large, so
+\[
+\boxed{X=\begin{bmatrix}1&1&0\\1&1&0\\1&0&1\\1&0&1\end{bmatrix}}
+\]
+\end{solution}
+\end{subprob}
+\begin{subprob}(4 pts) Find the vector of predictions $\vec p$.
+
+\textit{Hint: Can two lattes of the same size have different predictions? Think of the constant model.}
+\begin{solution}
+
+Both small lattes get the prediction $w_0+w_1$ and both large lattes get $w_0+w_2$. We can choose these independently by setting $w_0=0$ and picking $w_1$ and $w_2$ however we like. So we're really fitting \textbf{two constant models}! For squared loss, the best constant prediction in each group is its mean.
+\[
+\begin{aligned}
+\text{Small}\quad &\frac{3+5}{2}=4\\
+\text{Large}\quad &\frac{7+5}{2}=6
+\end{aligned}
+\qquad\Longrightarrow\qquad
+\boxed{\vec p=\begin{bmatrix}4\\4\\6\\6\end{bmatrix}}
+\]
+\end{solution}
+\end{subprob}
+\begin{subprob}(4 pts) Now, we add \texttt{oat}. Give \textbf{one} parameter vector $\vec w^*_{\text{new}}$ that \textbf{predicts all four prices exactly}.
+\[
+h(\vec x_i)=w_0+w_1\cdot\texttt{small}_i+w_2\cdot\texttt{large}_i+w_3\cdot\texttt{oat}_i
+\]
+\begin{solution}
+
+
+Pick $w_0=0$. Without oat milk, the two sizes cost 3 dollars and 5 dollars, so $w_1=3$ and $w_2=5$. Oat milk adds 2 dollars to either price, so $w_3=2$.
+\[
+\boxed{\vec w^*_{\text{new}}=\begin{bmatrix}0\\3\\5\\2\end{bmatrix}}
+\qquad
+X=\begin{bmatrix}1&1&0&0\\1&1&0&1\\1&0&1&1\\1&0&1&0\end{bmatrix}
+\]
+This isn't the only solution! Column 1 is the sum of columns 2 and 3, and the last three columns are independent. So $\text{rank}(X)=3$ and $\dim(\text{nullsp}(X))=4-3=1$. This gives us infinitely many solutions!
+
+Adding $\vec v$ preserves all predictions exactly when $X\vec v=\vec 0$. Using the column relationship above,
+\[
+\text{nullsp}(X)=\text{span}\left\{\begin{bmatrix}1\\-1\\-1\\0\end{bmatrix}\right\}
+\quad\Longrightarrow\quad
+\vec w^*_{\text{new}}=\begin{bmatrix}0\\3\\5\\2\end{bmatrix}+t\begin{bmatrix}1\\-1\\-1\\0\end{bmatrix}
+=\begin{bmatrix}t\\3-t\\5-t\\2\end{bmatrix},\quad t\in\mathbb R
+\]
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 7
+\begin{prob}[(3 pts)]
+Let $A$ be a $d\times d$ matrix, where $d\geq 2$, and let $f:\mathbb R^d\to\mathbb R$ be defined by
+\[
+f(\vec x)=\log\left(1+\|A\vec x\|^2\right)
+\qquad\text{(Here, $\log$ is the natural logarithm.)}
+\]
+Which of the following is equal to $\nabla f(\vec x)$ for \textbf{every} $A$ and $\vec x$?
+\par\bigskip
+\bubble{$2A^TA\vec x$}\hfill
+\bubble{$\dfrac{A^TA\vec x}{1+\|A\vec x\|^2}$}\hfill
+\correctbubble{$\dfrac{2A^TA\vec x}{1+\|A\vec x\|^2}$}\hfill
+\bubble{$\dfrac{2AA^T\vec x}{1+\|A\vec x\|^2}$}\hfill
+\bubble{$\dfrac{2A^TA\vec x}{(1+\|A\vec x\|^2)^2}$}
+\begin{solution}
+Let's start with the expression inside the logarithm. Write the squared norm as a quadratic form.
+\[
+\|A\vec x\|^2=(A\vec x)^T(A\vec x)=\vec x^T A^TA\vec x
+\]
+Recall that $\nabla(\vec x^TB\vec x)=(B+B^T)\vec x$. Here $B=A^TA$ is symmetric, so the gradient of $1+\|A\vec x\|^2$ is $2A^TA\vec x$. By the chain rule,
+\[
+\nabla f(\vec x)=\left(\frac{1}{1+\|A\vec x\|^2}\right)\left(2A^TA\vec x\right)
+=\boxed{\frac{2A^TA\vec x}{1+\|A\vec x\|^2}}
+\]
+\end{solution}
+\end{prob}
+
+% 8
+\begin{prob}[(9 pts)]
+Consider the function $f:\mathbb R^2\to\mathbb R$ defined by $f(\vec x)=(x_1x_2-1)^2$.
+\begin{subprob}(1 pt) True or false: $f$ is convex. \quad\textit{Hint: Consider $\begin{bmatrix}1\\1\end{bmatrix}$, $\begin{bmatrix}-1\\-1\end{bmatrix}$, and their midpoint.}
+\par\smallskip
+\bubble{True}\correctbubble{False}
+\begin{solution}
+\textbf{False.} If $f$ were convex, its value at the midpoint of the two points would be at most the average of its values at the two points. We'd need
+\[
+f\left(\frac12\begin{bmatrix}1\\1\end{bmatrix}
++\frac12\begin{bmatrix}-1\\-1\end{bmatrix}\right)
+\leq \frac12 f\left(\begin{bmatrix}1\\1\end{bmatrix}\right)
++\frac12 f\left(\begin{bmatrix}-1\\-1\end{bmatrix}\right)
+\]
+The midpoint is $\vec 0$, and at both endpoints $x_1x_2=1$. Plugging in gives
+\[
+(0-1)^2\leq \frac12(1-1)^2+\frac12(1-1)^2
+\quad\Longleftrightarrow\quad 1\leq 0
+\]
+This inequality is false, so $f$ isn't convex.
+\end{solution}
+\end{subprob}
+
+\begin{subprob}(3 pts) Find the gradient of $f$.
+\begin{solution}
+When taking the partial derivative with respect to $x_1$, we treat $x_2$ as a constant, so the derivative of $x_1x_2-1$ is $x_2$. The roles reverse for $x_2$. Applying the chain rule gives
+\[
+\frac{\partial f}{\partial x_1}=2(x_1x_2-1)x_2
+\qquad
+\frac{\partial f}{\partial x_2}=2(x_1x_2-1)x_1
+\]
+Stacking the two partial derivatives gives
+\[
+\boxed{\nabla f(\vec x)=2(x_1x_2-1)\begin{bmatrix}x_2\\x_1\end{bmatrix}}
+\]
+\end{solution}
+\end{subprob}
+\newpage
+Recall that $f(\vec x)=(x_1x_2-1)^2$.
+\begin{subprob}(3 pts) We run gradient descent on $f$ with learning rate $\alpha$ and initial guess $\vec x^{(0)}=\begin{bmatrix}k\\-k\end{bmatrix}$. Which of the following is equal to $\vec x^{(1)}$ for \textbf{all} $k\in\mathbb R$ and $\alpha>0$?
+\par\smallskip
+\bubble{$\big(k+2\alpha k(k^2+1)\big)\begin{bmatrix}1\\-1\end{bmatrix}$}
+\bubble{$\big(k-2\alpha k(k^2-1)\big)\begin{bmatrix}1\\-1\end{bmatrix}$}
+\par\smallskip
+\correctbubble{$\big(k-2\alpha k(k^2+1)\big)\begin{bmatrix}1\\-1\end{bmatrix}$}
+\bubble{$\big(k-\alpha k(k^2+1)\big)\begin{bmatrix}1\\-1\end{bmatrix}$}
+\begin{solution}
+Plug $x_1=k$ and $x_2=-k$ into the gradient from part (b).
+\begin{align*}
+\nabla f(\vec x^{(0)})
+&=2(-k^2-1)\begin{bmatrix}-k\\k\end{bmatrix}\\
+&=-2(k^2+1)(-k)\begin{bmatrix}1\\-1\end{bmatrix}
+=2k(k^2+1)\begin{bmatrix}1\\-1\end{bmatrix}
+\end{align*}
+Now we take one step of gradient descent.
+\begin{align*}
+\vec x^{(1)}
+&=\vec x^{(0)}-\alpha\nabla f(\vec x^{(0)})\\
+&=k\begin{bmatrix}1\\-1\end{bmatrix}-2\alpha k(k^2+1)\begin{bmatrix}1\\-1\end{bmatrix}\\
+&=\boxed{\big(k-2\alpha k(k^2+1)\big)\begin{bmatrix}1\\-1\end{bmatrix}}
+\end{align*}
+\end{solution}
+\end{subprob}
+\newpage
+\begin{subprob}(2 pts) Starting at $\begin{bmatrix}1\\-1\end{bmatrix}$, gradient descent can reach $f(\vec x)=0$ for some $\alpha>0$.
+\par\smallskip
+\bubble{True}\correctbubble{False}
+\begin{solution}
+
+
+Now, think back to part (c). We start at $\begin{bmatrix}1\\-1\end{bmatrix}$, so our next guess is a scalar multiple of $\begin{bmatrix}1\\-1\end{bmatrix}$. Applying part (c) again tells us that the following guess is also a scalar multiple of $\begin{bmatrix}1\\-1\end{bmatrix}$, as are all future guesses. The scalar $k$ can change, but the two components are always opposites. So their product is $k(-k)=-k^2\leq 0$. It can never equal $1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.61,>=stealth]
+  \draw[->,thin,gray] (-2.35,0)--(2.55,0) node[below,black] {$x_1$};
+  \draw[->,thin,gray] (0,-2.2)--(0,2.25) node[right,black] {$x_2$};
+  \draw[very thick,blue!80!black] (-2.05,2.05)--(2.05,-2.05);
+  \draw[thick,dashed,domain=0.46:2.35,samples=65] plot (\x,{1/\x});
+  \draw[thick,dashed,domain=-2.35:-0.46,samples=65] plot (\x,{1/\x});
+  \fill[blue!80!black] (1,-1) circle (2.4pt);
+  \node[right,xshift=1pt] at (1,-1) {\small $\vec x^{(0)}$};
+  \node[above right] at (1.45,0.79) {\small $f(\vec x)=0$};
+  \node[left,blue!80!black] at (-1.55,1.55) {\small $x_2=-x_1$};
+\end{tikzpicture}
+\end{center}
+The line containing the gradient descent guesses never intersects the dashed curve \mbox{$x_1x_2=1$} (which is where $f(\vec x)$ is minimized).
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 9
+\begin{prob}[(14 pts)]
+\vspace{-0.9em}
+\begin{subprob}(8 pts) Consider the matrix
+\[
+A=\begin{bmatrix}5&a\\2&b\end{bmatrix}
+\]
+Each column of $A$ sums to 7, and $\begin{bmatrix}-3\\1\end{bmatrix}$ is an eigenvector of $A$ with eigenvalue~$\lambda_1$.
+\par\medskip
+Find $\lambda_1$ and $\lambda_2$, the two eigenvalues of $A$. Give your answers as numbers with no variables.
+\begin{solution}
+The second column sums to 7, so $a+b=7$. Since we're also given an eigenvector, let's write out the eigenvector equation.
+\[
+\begin{bmatrix}5&a\\2&b\end{bmatrix}\begin{bmatrix}-3\\1\end{bmatrix}
+=\begin{bmatrix}-15+a\\-6+b\end{bmatrix}
+=\lambda_1\begin{bmatrix}-3\\1\end{bmatrix}
+=\begin{bmatrix}-3\lambda_1\\\lambda_1\end{bmatrix}
+\]
+Equating the corresponding components gives us two equations.
+\begin{align*}
+-15+a&=-3\lambda_1\\
+-6+b&=\lambda_1
+\end{align*}
+We know $a+b$, so let's \textbf{add} the two equations!
+\[
+-21+\underbrace{a+b}_{7}=-3\lambda_1+\lambda_1
+\quad\Longrightarrow\quad -14=-2\lambda_1
+\quad\Longrightarrow\quad \boxed{\lambda_1=7}
+\]
+The second equation now gives $-6+b=7$, so $b=13$. The trace is the sum of the eigenvalues, so
+\[
+5+13=7+\lambda_2\quad\Longrightarrow\quad\boxed{\lambda_2=11}
+\]
+We can check both answers. Since $a=7-13=-6$, we have
+\[
+A=\begin{bmatrix}5&-6\\2&13\end{bmatrix}
+\qquad\qquad
+\det(A)=5(13)-(-6)(2)=77=7\cdot 11
+\]
+As expected, the determinant is the product of the eigenvalues.
+\end{solution}
+\end{subprob}
+\newpage
+\begin{subprob}(6 pts) Below are the characteristic polynomials of three different $3\times 3$ matrices. For each characteristic polynomial, determine whether the corresponding matrix is invertible and/or diagonalizable, or state whether it is impossible to determine given the information provided.
+
+\smallskip
+(By \textit{diagonalizable}, we mean that the matrix has an eigenvalue decomposition $A=V\Lambda V^{-1}$ in which both $V$ and $\Lambda$ have real-valued entries.)
+\begin{enumerate}[label=(\roman*),itemsep=0.55em,topsep=0.45em]
+\item $p(\lambda)=-\lambda(3-\lambda)(-3-\lambda)$
+\item $p(\lambda)=(-3-\lambda)(3-\lambda)^2$
+\item $p(\lambda)=-\lambda(3+\lambda^2)$
+\end{enumerate}
+\begin{solution}
+Recall that a matrix is invertible if and only if 0 isn't an eigenvalue. For diagonalizability, we're looking for three linearly independent real eigenvectors.
+
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=0.4em]
+\item The eigenvalues are $0$, $3$, and $-3$. The 0 makes the matrix \textbf{non-invertible}. The three distinct real eigenvalues guarantee three linearly independent eigenvectors, so it's \textbf{diagonalizable}.
+
+\item The eigenvalues are $-3$, $3$, and $3$, so the matrix is \textbf{invertible}. The algebraic multiplicity of 3 is 2. Is its geometric multiplicity 1 or 2? Consider
+\[
+B=\begin{bmatrix}-3&0&0\\0&3&0\\0&0&3\end{bmatrix}
+\qquad\qquad
+C=\begin{bmatrix}-3&0&0\\0&3&1\\0&0&3\end{bmatrix}
+\]
+Both are triangular with the same diagonal, so they have the same characteristic polynomial. $B$ is already diagonal. To see what happens with $C$, let's find its 3-eigenspace.
+\[
+(C-3I)\vec x
+=\begin{bmatrix}-6&0&0\\0&0&1\\0&0&0\end{bmatrix}
+\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}
+=\begin{bmatrix}-6x_1\\x_3\\0\end{bmatrix}=\vec 0
+\]
+This forces $x_1=x_3=0$, leaving only $x_2$ free. So the geometric multiplicity of 3 is 1, which is less than its algebraic multiplicity of 2. Hence, $C$ isn't diagonalizable. It's \textbf{impossible to tell} which case we're in from the polynomial alone.
+
+\item Again, 0 is an eigenvalue, so the matrix is \textbf{non-invertible}. The equation $\lambda^2+3=0$ has no real solutions. We can't fill a real diagonal matrix $\Lambda$ with all three eigenvalues, so the matrix \textbf{isn't diagonalizable} under the given definition.
+\end{enumerate}
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 10
+\begin{prob}[(10 pts)]
+Suppose $S$ is a $2\times 2$ symmetric matrix with eigenvalues 3 and $-3$. For some unknown vector $\vec x\in\mathbb R^2$, we know that
+\[
+S^2\vec x=\begin{bmatrix}27\\18\end{bmatrix}
+\]
+\begin{subprob}(5 pts) Find $S^2$. Write your answer as a matrix with no variables.
+
+\textit{Hint: What decomposition does the Spectral Theorem tell us $S$ has? Also, $A(cB)=cAB$ if $A$ and $B$ are matrices and $c$ is a scalar.}
+\begin{solution}
+Since $S$ is symmetric, the Spectral Theorem tells us we can choose an orthonormal basis of eigenvectors. Put these vectors in the columns of $Q$, in the same order as their eigenvalues along the diagonal of $\Lambda$. Then
+\[
+S=Q\Lambda Q^T\qquad\qquad
+\Lambda=\begin{bmatrix}3&0\\0&-3\end{bmatrix}
+\]
+How can we possibly find $S^2$ if we don't know $Q$? Let's square $S$ and see what happens.
+\begin{align*}
+S^2&=(Q\Lambda Q^T)(Q\Lambda Q^T)
+=Q\Lambda\underbrace{Q^TQ}_{I}\Lambda Q^T
+=Q\Lambda^2Q^T\\
+&=Q\begin{bmatrix}3^2&0\\0&(-3)^2\end{bmatrix}Q^T
+=Q(9I)Q^T
+=9QIQ^T
+=9\underbrace{QQ^T}_{I}
+=\boxed{\begin{bmatrix}9&0\\0&9\end{bmatrix}}
+\end{align*}
+Intuitively, applying $S$ twice scales one eigenvector by $3\cdot 3$ and the other by $(-3)(-3)$. Both get scaled by 9, so every linear combination of them does, too!
+\end{solution}
+\end{subprob}
+\begin{subprob}(2 pts) Find $\vec x$.
+\begin{solution}
+From part (a), $S^2\vec x=9I\vec x=9\vec x$. So,
+\[
+9\vec x=\begin{bmatrix}27\\18\end{bmatrix}
+\quad\Longrightarrow\quad
+\vec x=\frac{1}{9}\begin{bmatrix}27\\18\end{bmatrix}
+=\boxed{\begin{bmatrix}3\\2\end{bmatrix}}
+\]
+\end{solution}
+\end{subprob}
+\begin{subprob}(3 pts) How many different matrices $S$ satisfy \textbf{all} of the information above?
+\par\smallskip
+\bubble{1}\quad\bubble{2}\quad\bubble{3}\quad\bubble{4}\quad\correctbubble{Infinitely many}
+\begin{solution}
+\textbf{Infinitely many.} We know exactly what $S^2$ is. What information about $S$ did we lose when we squared it? We can no longer tell which directions got scaled by 3 and which got scaled by $-3$.
+
+\smallskip
+Pick \textbf{any} line through the origin in $\mathbb R^2$ to be the 3-eigenspace. Take a unit vector along that line and a unit vector perpendicular to it as the two columns of $Q$. Then $S=Q\Lambda Q^T$ is symmetric with the required eigenvalues. By part (a), its square is $9I$, so the same $\vec x$ from part (b) works every time.
+
+There are infinitely many choices of this line. Each gives a different matrix because it changes the eigenspace corresponding to 3.
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 11
+\begin{prob}[(12 pts)]
+A bike moves between North and Central stations according to the same Markov chain each day.
+\begin{itemize}[itemsep=0.25em,parsep=0pt,topsep=0.25em]
+\item $p$ is the probability that the bike is at North tomorrow, given that it's at North today.
+\item $q$ is the probability that the bike is at North tomorrow, given that it's at Central today.
+\end{itemize}
+
+\begin{subprob}(3 pts) Write the adjacency matrix $A$ in terms of $p$ and $q$. Use the order North, Central.
+\begin{solution}
+The columns give tomorrow's probabilities starting from North and Central, respectively. Fill in the first row with $p$ and $q$, then make each column sum to 1.
+\[
+\boxed{A=\begin{bmatrix}p&q\\1-p&1-q\end{bmatrix}}
+\]
+\end{solution}
+\end{subprob}
+\begin{subprob}(3 pts) For \textbf{this part only}, suppose $p=\frac{3}{4}$ and $q=\frac{1}{2}$. In the long run, what fraction of the time does the bike spend at North?
+\par\smallskip
+\bubble{$\dfrac{1}{4}$}\quad\bubble{$\dfrac{1}{3}$}\quad\bubble{$\dfrac{1}{2}$}\quad\bubble{$\dfrac{3}{5}$}\quad\correctbubble{$\dfrac{2}{3}$}\quad\bubble{$\dfrac{3}{4}$}
+\begin{solution}
+Let $r$ be the long-run fraction of time spent at North. The steady state vector has to be unchanged by one more step.
+\[
+\begin{bmatrix}3/4&1/2\\1/4&1/2\end{bmatrix}
+\begin{bmatrix}r\\1-r\end{bmatrix}
+=\begin{bmatrix}r\\1-r\end{bmatrix}
+\]
+The first row accounts for both ways to be at North tomorrow. The bike either stays at North or arrives from Central.
+\[
+\frac34r+\frac12(1-r)=r
+\quad\Longrightarrow\quad 3r+2-2r=4r
+\quad\Longrightarrow\quad\boxed{r=\frac23}
+\]
+\end{solution}
+\end{subprob}
+\begin{subprob}(6 pts) A \textbf{different} bike travels between the same stations with its own fixed values of $p$ and $q$.
+\[
+\begin{array}{c|ccc}
+&\text{Monday}&\text{Tuesday}&\text{Wednesday}\\\hline
+\text{Probability that the bike is at North}&0.80&0.60&0.50
+\end{array}
+\]
+Use the table to write two equations relating $p$ and $q$. Then, find $p$ and $q$. \textit{Hint: Write the state vectors $\vec x_1$, $\vec x_2$, and $\vec x_3$ for the three days.}
+\begin{solution}
+The two probabilities each day sum to 1, so the three state vectors are
+\[
+\vec x_1=\begin{bmatrix}0.8\\0.2\end{bmatrix}
+\qquad
+\vec x_2=\begin{bmatrix}0.6\\0.4\end{bmatrix}
+\qquad
+\vec x_3=\begin{bmatrix}0.5\\0.5\end{bmatrix}
+\]
+Use the first row of this bike's adjacency matrix $A$ for both transitions.
+\begin{align*}
+A\vec x_1=\vec x_2&\quad\Longrightarrow\quad 0.8p+0.2q=0.6\\
+A\vec x_2=\vec x_3&\quad\Longrightarrow\quad 0.6p+0.4q=0.5
+\end{align*}
+Subtract the second equation from the first to get $0.2p-0.2q=0.1$, or $p=q+0.5$. Substituting into the first equation gives
+\[
+0.8(q+0.5)+0.2q=0.6
+\ \Longrightarrow\ q+0.4=0.6
+\ \Longrightarrow\ \boxed{q=0.2}
+\ \Longrightarrow\ \boxed{p=0.2+0.5=0.7}
+\]
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 12
+\begin{prob}[(14 pts)]
+\tcbset{boxsep=0.15mm}
+Suppose $\tilde X$ is a \textbf{centered} $16\times 2$ matrix in which each column has a mean of 0. The two columns give the centered scores of 16 students on Quizzes 1 and 2, respectively.
+
+Let $\tilde X=U\Sigma V^T$ be the SVD of $\tilde X$, and let $\vec u_i$ and $\vec v_i$ be the $i$th columns of $U$ and $V$, respectively. We're given that
+\[
+\sigma_1=6\qquad\qquad\sigma_2=2
+\]
+\begin{subprob}(4 pts) Express $\tilde X(-4\vec v_1+3\vec v_2)$ as a linear combination of $\vec u_1$ and $\vec u_2$.
+\[
+\minibox{1.45cm}{$-24$}[0.65cm]\,\vec u_1+\minibox{1.45cm}{$6$}[0.65cm]\,\vec u_2
+\]
+\begin{solution}
+Recall that $\tilde X\vec v_i=\sigma_i\vec u_i$. So,
+\setlength{\jot}{1pt}
+\begin{align*}
+\tilde X(-4\vec v_1+3\vec v_2)
+&=-4\tilde X\vec v_1+3\tilde X\vec v_2\\
+&=-4(\sigma_1\vec u_1)+3(\sigma_2\vec u_2)\\
+&=-4(6\vec u_1)+3(2\vec u_2)\\
+&=\boxed{-24\vec u_1+6\vec u_2}
+\end{align*}
+\end{solution}
+\end{subprob}
+\begin{subprob}(4 pts) Let $\tilde X_1$ be the rank-1 approximation of $\tilde X$ obtained from its SVD.
+\par\medskip
+True or false: $\vec v_2$ is in $\text{nullsp}(\tilde X_1)$. Justify your answer. \hfill\correctbubble{True}\bubble{False}
+\begin{solution}
+\textbf{True.} The rank-1 approximation keeps only the first term in the outer product expansion, so $\tilde X_1=\sigma_1\vec u_1\vec v_1^T$. Since $\vec v_1$ and $\vec v_2$ are orthogonal,
+\[
+\tilde X_1\vec v_2=6\vec u_1\underbrace{(\vec v_1^T\vec v_2)}_{0}=\vec 0
+\]
+So $\vec v_2\in\text{nullsp}(\tilde X_1)$, even though $\tilde X\vec v_2=2\vec u_2\neq\vec 0$.
+\end{solution}
+\end{subprob}
+
+\begin{subprob}(3 pts) What proportion of the total variance in $\tilde X$ does $\text{PC}_1$ explain?
+\begin{solution}
+The variance of $\text{PC}_i$ is $\frac{\sigma_i^2}{n}$. Divide the variance of $\text{PC}_1$ by the sum of both variances. The common factor of $\frac{1}{16}$ cancels.
+\[
+\frac{6^2/16}{6^2/16+2^2/16}=\frac{36}{36+4}
+=\frac{36}{40}=\boxed{\frac{9}{10}}
+\]
+\end{solution}
+\end{subprob}
+\begin{subprob}(3 pts) Suppose $\vec v_1=\dfrac{1}{\sqrt 2}\begin{bmatrix}1\\1\end{bmatrix}$. Before centering, the mean scores on Quizzes 1 and 2 were 6 and 8, respectively. A new student scores 9 on Quiz 1 and 7 on Quiz 2. Find their value of the first principal component. \textit{Hint: Don't forget to center first!}
+\begin{solution}
+Subtract the two quiz means, then take the dot product with $\vec v_1$. The student is 3 points above the mean on Quiz 1 and 1 point below it on Quiz 2.
+\[
+\begin{bmatrix}9-6\\7-8\end{bmatrix}\cdot
+\left(\frac{1}{\sqrt 2}\begin{bmatrix}1\\1\end{bmatrix}\right)
+=\frac{3(1)+(-1)(1)}{\sqrt 2}=\frac{2}{\sqrt 2}=\boxed{\sqrt 2}
+\]
+\end{solution}
+\end{subprob}
+\end{prob}
+\newpage
+
+% 13
+\begin{prob}[(4 pts)]
+What is one topic you studied a lot for that was not on the Final Exam? \textbf{Blank answers will receive no credit!}
+\end{prob}
+
+Congrats on completing the Final Exam for EECS 245! We'll really miss you; please stay in touch.
+
+Feel free to draw us a picture about EECS 245 in the box below.
+\openframe{17cm}
+
+\end{document}
